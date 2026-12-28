@@ -255,63 +255,65 @@ const ML={chest:'Hrudník',shoulders:'Ramena',biceps:'Biceps',triceps:'Triceps',
 
 const MUSCLE_ZONES = {
   chest: [
-    'M35 32 Q43 30 49.3 33 L49.3 45.5 Q42.5 47.5 34.5 44.5 Z',
-    'M65 32 Q57 30 50.7 33 L50.7 45.5 Q57.5 47.5 65.5 44.5 Z'
+    'M35.8 32.6 Q43 30.8 49.1 33.4 L49.1 44.8 Q42.5 46.8 35.2 44.1 Z',
+    'M64.2 32.6 Q57 30.8 50.9 33.4 L50.9 44.8 Q57.5 46.8 64.8 44.1 Z'
   ],
   shoulders: [
-    'M25 31 Q19 34 16.5 43 L24.5 46.5 Q28.5 39.5 34.5 34 Z',
-    'M75 31 Q81 34 83.5 43 L75.5 46.5 Q71.5 39.5 65.5 34 Z'
+    'M25.4 31.6 Q19.6 34.4 17.2 42.3 L24.1 45.4 Q28.2 39.2 34.4 34.2 Z',
+    'M74.6 31.6 Q80.4 34.4 82.8 42.3 L75.9 45.4 Q71.8 39.2 65.6 34.2 Z'
   ],
   biceps: [
-    'M24.5 46.5 Q18.5 49 16.5 58 L23.5 61.5 Q27.5 54.5 28.5 47.5 Z',
-    'M75.5 46.5 Q81.5 49 83.5 58 L76.5 61.5 Q72.5 54.5 71.5 47.5 Z'
+    'M24.3 46.8 Q19.1 49.2 17.2 57.5 L23.1 60.4 Q26.8 54.2 27.9 47.7 Z',
+    'M75.7 46.8 Q80.9 49.2 82.8 57.5 L76.9 60.4 Q73.2 54.2 72.1 47.7 Z'
   ],
   triceps: [
-    'M24.5 46.5 Q19.5 51 17.5 60 L24 62.5 Q28 55 28.5 47.5 Z',
-    'M75.5 46.5 Q80.5 51 82.5 60 L76 62.5 Q72 55 71.5 47.5 Z'
+    'M24.6 47.2 Q20.1 51.2 18.2 59.4 L23.6 61.6 Q27.2 54.8 28.1 47.9 Z',
+    'M75.4 47.2 Q79.9 51.2 81.8 59.4 L76.4 61.6 Q72.8 54.8 71.9 47.9 Z'
   ],
   forearms: [
-    'M16.5 58 Q13.5 68 11.5 81 L18.5 81 Q21.5 70 23.5 61.5 Z',
-    'M83.5 58 Q86.5 68 88.5 81 L81.5 81 Q78.5 70 76.5 61.5 Z'
+    'M17.1 58.6 Q14.3 67.8 12.4 80.1 L17.9 80.1 Q20.8 70.1 22.8 61.8 Z',
+    'M82.9 58.6 Q85.7 67.8 87.6 80.1 L82.1 80.1 Q79.2 70.1 77.2 61.8 Z'
   ],
   abs: [
-    'M43.5 47.5 L49.3 47.5 L49.3 54.5 L43.8 54.5 Z',
-    'M50.7 47.5 L56.5 47.5 L56.2 54.5 L50.7 54.5 Z',
-    'M43.8 55.8 L49.3 55.8 L49.3 62.8 L44.3 62.8 Z',
-    'M50.7 55.8 L56.2 55.8 L55.7 62.8 L50.7 62.8 Z',
-    'M44.3 64.1 L49.3 64.1 L49.3 71.2 L44.8 71.2 Z',
-    'M50.7 64.1 L55.7 64.1 L55.2 71.2 L50.7 71.2 Z',
-    'M44.8 72.5 L49.3 72.5 L49.3 78.5 L45.3 78.5 Z',
-    'M50.7 72.5 L55.2 72.5 L54.7 78.5 L50.7 78.5 Z'
+    'M43.9 47.9 L49.1 47.9 L49.1 54.1 L44.2 54.1 Z',
+    'M50.9 47.9 L56.1 47.9 L55.8 54.1 L50.9 54.1 Z',
+    'M44.2 55.6 L49.1 55.6 L49.1 62.1 L44.6 62.1 Z',
+    'M50.9 55.6 L55.8 55.6 L55.4 62.1 L50.9 62.1 Z',
+    'M44.6 63.6 L49.1 63.6 L49.1 70.3 L45.0 70.3 Z',
+    'M50.9 63.6 L55.4 63.6 L55.0 70.3 L50.9 70.3 Z',
+    'M45.0 71.8 L49.1 71.8 L49.1 77.8 L45.5 77.8 Z',
+    'M50.9 71.8 L55.0 71.8 L54.5 77.8 L50.9 77.8 Z'
   ],
   quads: [
-    'M35.5 93 Q42.5 91.5 49.2 94.5 L48.2 135 Q41.5 138.5 34.5 134 Z',
-    'M64.5 93 Q57.5 91.5 50.8 94.5 L51.8 135 Q58.5 138.5 65.5 134 Z'
+    'M36.3 93.4 Q42.6 92.1 49.0 94.8 L48.0 134.2 Q41.6 137.5 35.3 133.4 Z',
+    'M63.7 93.4 Q57.4 92.1 51.0 94.8 L52.0 134.2 Q58.4 137.5 64.7 133.4 Z'
   ],
   calves: [
-    'M34.5 136 Q41.5 135 48.2 137.5 L46.8 162 Q40.5 165.5 34 161.5 Z',
-    'M65.5 136 Q58.5 135 51.8 137.5 L53.2 162 Q59.5 165.5 66 161.5 Z'
+    'M35.3 136.2 Q41.6 135.4 47.9 137.8 L46.5 161.2 Q40.6 164.5 34.8 160.8 Z',
+    'M64.7 136.2 Q58.4 135.4 52.1 137.8 L53.5 161.2 Q59.4 164.5 65.2 160.8 Z'
   ],
   traps: [
-    'M44.5 23.5 L55.5 23.5 L65.5 33.5 L34.5 33.5 Z'
+    'M44.8 24.1 L55.2 24.1 L64.5 32.8 L35.5 32.8 Z'
   ],
   lats: [
-    'M34.5 34.5 L49.3 34.5 L49.3 58.5 L36.5 58.5 Z',
-    'M50.7 34.5 L65.5 34.5 L63.5 58.5 L50.7 58.5 Z'
+    'M35.4 34.4 L49.1 34.4 L49.1 57.6 L37.2 57.6 Z',
+    'M64.6 34.4 L50.9 34.4 L50.9 57.6 L62.8 57.6 Z'
   ],
   lower: [
-    'M36.5 59.8 L49.3 59.8 L49.3 74.5 L37.2 74.5 Z',
-    'M50.7 59.8 L63.5 59.8 L62.8 74.5 L50.7 74.5 Z'
+    'M37.2 59.3 L49.1 59.3 L49.1 73.6 L37.9 73.6 Z',
+    'M62.8 59.3 L50.9 59.3 L50.9 73.6 L62.1 73.6 Z'
   ],
   glutes: [
-    'M36.5 75.8 Q43 74.5 49.3 77.5 L49.3 93.5 Q42 96.5 36.2 92.5 Z',
-    'M63.5 75.8 Q57 74.5 50.7 77.5 L50.7 93.5 Q58 96.5 63.8 92.5 Z'
+    'M37.4 75.3 Q43.1 74.2 49.1 77.1 L49.1 92.6 Q42.2 95.4 37.0 91.8 Z',
+    'M62.6 75.3 Q56.9 74.2 50.9 77.1 L50.9 92.6 Q57.8 95.4 63.0 91.8 Z'
   ],
   hams: [
-    'M35.5 94.5 Q42.5 93 49.2 95.5 L48.2 135 Q41.5 138.5 34.5 134 Z',
-    'M64.5 94.5 Q57.5 93 50.8 95.5 L51.8 135 Q58.5 138.5 65.5 134 Z'
+    'M36.3 94.6 Q42.6 93.3 49.0 95.7 L48.0 134.2 Q41.6 137.5 35.3 133.4 Z',
+    'M63.7 94.6 Q57.4 93.3 51.0 95.7 L52.0 134.2 Q58.4 137.5 64.7 133.4 Z'
   ]
 };
+
+const PALETTE = ['#3b82f6','#10b981','#f59e0b','#a855f7','#ec4899','#14b8a6','#f97316','#6366f1','#84cc16','#06b6d4','#e11d48','#eab308','#22c55e'];
 
 const EX=[
 {id:'squat',n:'Dřep',coach:1,p:['quads','glutes'],s:['hams','lower','abs'],hint:'Postav se bokem ke kameře, telefon 2–3 m daleko, ať je vidět celé tělo.',steps:['Nohy na šířku ramen, špičky mírně ven.','Posaď se dozadu a dolů, kolena po linii špiček.','Aspoň do vodorovných stehen, odraz se patami.'],mist:['Nízká hloubka','Předklon trupu','Kolena dovnitř'],q:'dřep správná technika'},
@@ -329,17 +331,15 @@ let BN=0;
 function body(p, s, m) {
   const u = ++BN;
   const stroke = m ? 'rgba(255,255,255,.72)' : '#94a3b8';
-  const fillBase = m ? 'rgba(255,255,255,.07)' : 'rgba(148,163,184,.09)';
-  const pCol = m ? '#ffffff' : 'var(--ac)';
-  const sCol = m ? 'rgba(255,255,255,.46)' : 'color-mix(in srgb,var(--ac) 46%,transparent)';
-  const sepStroke = m ? 'rgba(9,9,13,.65)' : 'var(--cd)';
+  const fillBase = m ? 'rgba(255,255,255,.06)' : 'rgba(148,163,184,.08)';
+  const sepStroke = m ? 'var(--bg)' : 'var(--cd)';
   const frontOffset = 0;
   const backOffset = 132;
 
   const front = ['chest','shoulders','biceps','triceps','forearms','abs','quads','calves'];
   const back  = ['shoulders','triceps','forearms','traps','lats','lower','glutes','hams','calves'];
+  const allKeys = Object.keys(MUSCLE_ZONES);
 
-  // Přirozený, svalnatější lidský obrys: čistý krk bez uší, širší trapézy/ramena/hrudník, zúžený pas, pevné nohy
   const figurePath = o => `
     <path d="M ${o+50} 5.2 C ${o+45.4} 5.2 ${o+42.6} 8.8 ${o+42.6} 13.8 C ${o+42.6} 18.2 ${o+45.4} 21.4 ${o+46.2} 23.8 L ${o+53.8} 23.8 C ${o+54.6} 21.4 ${o+57.4} 18.2 ${o+57.4} 13.8 C ${o+57.4} 8.8 ${o+54.6} 5.2 ${o+50} 5.2 Z"/>
     <path d="M ${o+46.2} 23.5 L ${o+45.8} 28.5 L ${o+54.2} 28.5 L ${o+53.8} 23.5 Z"/>
@@ -347,17 +347,21 @@ function body(p, s, m) {
     <path d="M ${o+36.2} 92.2 C ${o+34.2} 104 ${o+33.6} 118.5 ${o+34.8} 134.5 C ${o+35.4} 142.5 ${o+34.2} 152.5 ${o+33.8} 162.5 L ${o+29.5} 167.5 C ${o+28.2} 169 ${o+29.6} 171 ${o+33.5} 171 L ${o+45.2} 170.8 C ${o+47.2} 170.8 ${o+48.2} 169 ${o+48.4} 165.5 C ${o+49.2} 145 ${o+49.6} 122 ${o+50} 102 C ${o+50.4} 122 ${o+50.8} 145 ${o+51.6} 165.5 C ${o+51.8} 169 ${o+52.8} 170.8 ${o+54.8} 170.8 L ${o+66.5} 171 C ${o+70.4} 171 ${o+71.8} 169 ${o+70.5} 167.5 L ${o+66.2} 162.5 C ${o+65.8} 152.5 ${o+64.6} 142.5 ${o+65.2} 134.5 C ${o+66.4} 118.5 ${o+65.8} 104 ${o+63.8} 92.2"/>
   `;
 
-  // Vnitřní anatomické členění zvýrazněné barevnými segmenty a jemnými dělicími linkami
-  const detailLines = (o, isFront) => isFront
-    ? `<path d="M ${o+50} 33 L ${o+50} 78.5 M ${o+34.5} 45 Q ${o+50} 48 ${o+65.5} 45 M ${o+43.5} 54.5 L ${o+56.5} 54.5 M ${o+44} 63.4 L ${o+56} 63.4 M ${o+44.5} 71.8 L ${o+55.5} 71.8 M ${o+36.2} 92.2 Q ${o+50} 96 ${o+63.8} 92.2" fill="none" stroke="${stroke}" stroke-opacity=".35" stroke-width="1"/>`
-    : `<path d="M ${o+50} 28.5 L ${o+50} 94.5 M ${o+34.5} 34 L ${o+65.5} 34 M ${o+36.5} 59.2 L ${o+63.5} 59.2 M ${o+37.2} 75.2 L ${o+62.8} 75.2 M ${o+36.2} 92.2 Q ${o+50} 96 ${o+63.8} 92.2" fill="none" stroke="${stroke}" stroke-opacity=".35" stroke-width="1"/>`;
+  const partColor = (k, idx) => {
+    const base = PALETTE[idx % PALETTE.length];
+    if (p.includes(k)) return base;
+    if (s.includes(k)) return `color-mix(in srgb, ${base} 52%, transparent)`;
+    return 'rgba(148,163,184,.12)';
+  };
 
-  const renderZones = (o, list) => Object.keys(MUSCLE_ZONES)
-    .filter(k => list.includes(k) && (p.includes(k) || s.includes(k)))
+  const renderZones = (o, list) => allKeys
+    .filter(k => list.includes(k))
     .map(k => {
-      const col = p.includes(k) ? pCol : sCol;
+      const idx = allKeys.indexOf(k);
+      const col = partColor(k, idx);
+      const active = p.includes(k) || s.includes(k);
       return MUSCLE_ZONES[k]
-        .map(d => `<path d="${d}" transform="translate(${o} 0)" fill="${col}" stroke="${sepStroke}" stroke-width="1.15"/>`)
+        .map(d => `<path d="${d}" transform="translate(${o} 0)" fill="${col}" fill-opacity="${active?'1':'.55'}" stroke="${sepStroke}" stroke-width="1.35"/>`)
         .join('');
     }).join('');
 
@@ -370,7 +374,6 @@ function body(p, s, m) {
     <g clip-path="url(#cpf${u})">${renderZones(frontOffset, front)}</g>
     <g clip-path="url(#cpb${u})">${renderZones(backOffset, back)}</g>
     <g fill="none" stroke="${stroke}" stroke-width="1.5">${figurePath(frontOffset)}${figurePath(backOffset)}</g>
-    ${detailLines(frontOffset, true)}${detailLines(backOffset, false)}
     <line x1="116" y1="16" x2="116" y2="164" stroke="${stroke}" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 3"/>
   </svg>`;
 }
@@ -454,9 +457,11 @@ function prog(){const s=stats(),all=EX.concat(D.c);
   <div class="c"><h2>Rekordy</h2>${Object.keys(best).filter(id=>ex(id)).map(id=>`<div>${ex(id).n}: <b>${best[id].kg} kg</b> <span class="mu">(odhad 1RM ${Math.round(best[id].e)})</span></div>`).join('')||'<span class="mu">Zatím nic.</span>'}</div>
   ${D.w.slice().reverse().map((w,k)=>`<div class="c"><b>${w.name}</b> <span class="mu">${fd(w.t0)} · +${wxp(w)} XP</span><button class="d" style="float:right;padding:4px 10px;min-height:34px" data-a="wd" data-i="${D.w.length-1-k}" aria-label="Smazat">${I('trash')}</button>${w.ex.map(e=>`<div class="mu">${ex(e.id)?.n}: ${e.s.map(t=>`${t.kg||0}×${t.r||0}`).join(', ')}</div>`).join('')}</div>`).join('')}`}
 const sel=(id,none)=>`<select id="${id}">${none?'<option value="">— žádný —</option>':''}${Object.keys(ML).map(k=>`<option value="${k}">${ML[k]}</option>`).join('')}</select>`;
-function libDet(){const x=ex(lib),v=D.v[lib]||[];return `<button class="s" data-a="lb" aria-label="Zpět">${I('back')}</button><h1>${x.n}</h1><div class="row" style="align-items:center"><div class="fl" style="flex:1">${chips(x)}</div>${ZE===lib?'':`<button class="s" data-a="ze" aria-label="Upravit zvýraznění">${I('edit')}</button>`}</div><div class="mf2">${body(x.p,x.s)}</div>
+function libDet(){const x=ex(lib),v=D.v[lib]||[],steps=x.steps||[],mist=x.mist||[];return `<button class="s" data-a="lb" aria-label="Zpět">${I('back')}</button><h1>${x.n}</h1><div class="row" style="align-items:center"><div class="fl" style="flex:1">${chips(x)}</div>${ZE===lib?'':`<button class="s" data-a="ze" aria-label="Upravit zvýraznění">${I('edit')}</button>`}${CE===lib?'':`<button class="s" data-a="ce_open" aria-label="Upravit cvik a popis">${I('newlist')}</button>`}</div><div class="mf2">${body(x.p,x.s)}</div>
 ${ZE===lib?zoneEditor(x):''}
-${x.steps?`<div class="c"><b>Jak na to</b><ol>${x.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div><div class="c bad"><b>Časté chyby</b><ul>${x.mist.map(s=>`<li>${s}</li>`).join('')}</ul></div>`:''}
+${CE===lib?coachEditor(x):''}
+<div class="c"><b>Jak na to</b>${steps.length?`<ol>${steps.map((s,i)=>`<li>${s} <button class="d" style="padding:2px 8px;min-height:28px;font-size:12px" data-a="del_step" data-i="${i}" aria-label="Smazat krok">${I('trash')}</button></li>`).join('')}</ol>`:'<p class="mu">Zatím žádné kroky.</p>'}<input id="ns_txt" placeholder="Nový krok / věta jak na to..."><button class="s" data-a="add_step" aria-label="Přidat krok">${I('plus')} Přidat krok</button></div>
+<div class="c bad"><b>Časté chyby</b>${mist.length?`<ul>${mist.map((s,i)=>`<li>${s} <button class="d" style="padding:2px 8px;min-height:28px;font-size:12px" data-a="del_mist" data-i="${i}" aria-label="Smazat chybu">${I('trash')}</button></li>`).join('')}</ul>`:'<p class="mu">Zatím žádné chyby.</p>'}<input id="nm_txt" placeholder="Nová častá chyba..."><button class="s" data-a="add_mist" aria-label="Přidat chybu">${I('plus')} Přidat chybu</button></div>
 <div class="c"><h2>Videa</h2>${v.map((id,i)=>`<iframe src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-bottom:6px"></iframe><button class="d" data-a="vr" data-i="${i}" aria-label="Odebrat video">${I('trash')}</button>`).join('')||'<p class="mu">Zatím žádné video.</p>'}
 <input id="vl" placeholder="Vlož odkaz na YouTube video"><a class="b s" target="_blank" rel="noopener" href="${yt(x.q||x.n+' technika')}" aria-label="Hledat na YouTube">${I('search')}</a><button data-a="vid" aria-label="Přidat video">${I('plus')}</button></div>`}
 
@@ -525,7 +530,7 @@ $('app').addEventListener('click',async e=>{
   else if(a==='fin'){requestFinishWorkout();return}
   else if(a==='dis'){if(confirm('Zahodit trénink?')){D.a=null;rest(0)}}
   else if(a==='pause_list'){if(D.a&&!D.a.paused){D.a.elapsed=Date.now()-D.a.t0;D.a.paused=true;save();view()}return}
-  else if(a==='resume_list'){if(D.a&&D.a.paused){D.a.t0=Date.now()-D.a.elapsed;D.a.paused=false;save();view()}return}
+  else if(a==='resume_list'){if(D.a&&!D.a.paused){D.a.t0=Date.now()-D.a.elapsed;D.a.paused=false;save();view()}return}
   else if(a==='resume'){D.a.t0=Date.now()-D.a.elapsed;D.a.paused=false;save();view();play();return}
   else if(a==='sr'){const n=prompt('Název rutiny:',D.a.name);if(n)D.r.push({name:n,env:'mix',ex:D.a.ex.map(x=>({id:x.id,...cf(x),sets:x.s.length}))})}
   else if(a==='wd'){if(confirm('Smazat trénink z historie?'))D.w.splice(i,1)}
@@ -852,12 +857,21 @@ EX.push(...LIB);
 const ALL=()=>EX.concat(D.c);
 const gp=(id,view='side')=>view==='front'?frontFrames(id):(D.pose&&D.pose[id])||POSE[id];
 const ext=a=>{a=a.slice();if(a.length<18)a.push(a[6],a[7],a[8],a[9]);return a};
-let FVO=0,ENVF='all',PE=null,DJ=null,PKC=null,LF={q:'',m:''},ZE=null,ZEEDIT=null;
+let FVO=0,ENVF='all',PE=null,DJ=null,PKC=null,LF={q:'',m:''},ZE=null,ZEEDIT=null,CE=null,CEEDIT=null;
+function saveCustomEx(obj){
+  D.c=D.c.filter(c=>c.id!==obj.id);
+  D.c.push(obj);
+  save();
+}
 function zoneEditor(x){
   const all=Object.keys(MUSCLE_ZONES);
   return `<div class="c"><h2>Upravit zvýraznění</h2><p class="mu">Vyber partie, které cvik procvičuje.</p>
 ${all.map(k=>`<button class="${ZEEDIT.p.includes(k)?'':'s'}" data-a="zp" data-k="${k}" aria-label="Hlavní ${ML[k]}">${ML[k]} · hlavní</button><button class="${ZEEDIT.s.includes(k)?'':'s'}" data-a="zs" data-k="${k}" aria-label="Vedlejší ${ML[k]}">${ML[k]} · vedlejší</button>`).join('')}
 <div class="row" style="margin-top:12px"><button data-a="zsave" aria-label="Uložit">${I('save')} Uložit</button><button class="s" data-a="zclose" aria-label="Zrušit">${I('close')} Zrušit</button></div></div>`
+}
+function coachEditor(x){
+  return `<div class="c"><h2>Upravit cvik</h2><label>Název cviku<input id="ce_name" value="${CEEDIT.n}"></label><label>Nápověda ke kameře<input id="ce_hint" value="${CEEDIT.hint||''}"></label>
+<div class="row" style="margin-top:12px"><button data-a="ce_save" aria-label="Uložit">${I('save')} Uložit</button><button class="s" data-a="ce_close" aria-label="Zrušit">${I('close')} Zrušit</button></div></div>`
 }
 const n2=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const SEARCH_ALIASES={
@@ -927,8 +941,15 @@ $('app').addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   if(a==='ze'){ZE=lib;const x=ex(lib);ZEEDIT={p:[...x.p],s:[...x.s]}}
   else if(a==='zp'&&ZEEDIT){const k=t.dataset.k;ZEEDIT.p=ZEEDIT.p.includes(k)?ZEEDIT.p.filter(x=>x!==k):[...ZEEDIT.p,k];ZEEDIT.s=ZEEDIT.s.filter(x=>x!==k)}
   else if(a==='zs'&&ZEEDIT){const k=t.dataset.k;ZEEDIT.s=ZEEDIT.s.includes(k)?ZEEDIT.s.filter(x=>x!==k):[...ZEEDIT.s,k];ZEEDIT.p=ZEEDIT.p.filter(x=>x!==k)}
-  else if(a==='zsave'){const x=ex(lib),custom={...x,p:[...ZEEDIT.p],s:[...ZEEDIT.s]};D.c=D.c.filter(c=>c.id!==lib);D.c.push(custom);ZE=ZEEDIT=null;save()}
+  else if(a==='zsave'){const x=ex(lib),custom={...x,p:[...ZEEDIT.p],s:[...ZEEDIT.s]};saveCustomEx(custom);ZE=ZEEDIT=null}
   else if(a==='zclose')ZE=ZEEDIT=null;
+  else if(a==='ce_open'){CE=lib;const x=ex(lib);CEEDIT={...x,steps:[...(x.steps||[])],mist:[...(x.mist||[])]}}
+  else if(a==='ce_save'&&CEEDIT){const n=($('ce_name')?.value||'').trim()||CEEDIT.n,hint=($('ce_hint')?.value||'').trim();saveCustomEx({...ex(lib),...CEEDIT,n,hint});CE=CEEDIT=null}
+  else if(a==='ce_close')CE=CEEDIT=null;
+  else if(a==='add_step'){const txt=($('ns_txt')?.value||'').trim();if(!txt){toast('Zadej krok');return}const x=ex(lib);saveCustomEx({...x,steps:[...(x.steps||[]),txt]});toast('Krok přidán')}
+  else if(a==='del_step'){const x=ex(lib),steps=[...(x.steps||[])];steps.splice(+t.dataset.i,1);saveCustomEx({...x,steps})}
+  else if(a==='add_mist'){const txt=($('nm_txt')?.value||'').trim();if(!txt){toast('Zadej chybu');return}const x=ex(lib);saveCustomEx({...x,mist:[...(x.mist||[]),txt]});toast('Chyba přidána')}
+  else if(a==='del_mist'){const x=ex(lib),mist=[...(x.mist||[])];mist.splice(+t.dataset.i,1);saveCustomEx({...x,mist})}
   else if(a==='pe'){const b=gp(lib)||POSE.squat;PE={id:lib,k:0,P:[ext(b[0]),ext(b[1])]}}
   else if(a==='pq'&&PE)PE.k=+t.dataset.k;
   else if(a==='ps'&&PE){(D.pose=D.pose||{})[PE.id]=PE.P;PE=null;save()}

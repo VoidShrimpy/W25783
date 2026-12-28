@@ -136,8 +136,8 @@ label .ic{width:18px;height:18px;display:inline-block;margin:0 4px 2px 0;vertica
 .bg1.on .bc{background:var(--ac);border-color:transparent;box-shadow:0 4px 16px color-mix(in srgb,var(--ac) 40%,transparent)}
 
 .ch{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;margin:2px 2px 2px 0;cursor:pointer}
-.ch.p{background:rgba(16,185,129,.15);color:#6ee7b7;border-color:rgba(16,185,129,.28)}
-.ch.s2{background:rgba(59,130,246,.14);color:#93c5fd;border-color:rgba(59,130,246,.26)}
+.ch.p{background:rgba(59,130,246,.18);color:#93c5fd;border-color:rgba(59,130,246,.35)}
+.ch.s2{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(245,158,11,.35)}
 .fl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 
 .bd{width:100%;max-width:300px;display:block;margin:8px auto;overflow:visible}
@@ -313,8 +313,6 @@ const MUSCLE_ZONES = {
   ]
 };
 
-const PALETTE = ['#3b82f6','#10b981','#f59e0b','#a855f7','#ec4899','#14b8a6','#f97316','#6366f1','#84cc16','#06b6d4','#e11d48','#eab308','#22c55e'];
-
 const EX=[
 {id:'squat',n:'Dřep',coach:1,p:['quads','glutes'],s:['hams','lower','abs'],hint:'Postav se bokem ke kameře, telefon 2–3 m daleko, ať je vidět celé tělo.',steps:['Nohy na šířku ramen, špičky mírně ven.','Posaď se dozadu a dolů, kolena po linii špiček.','Aspoň do vodorovných stehen, odraz se patami.'],mist:['Nízká hloubka','Předklon trupu','Kolena dovnitř'],q:'dřep správná technika'},
 {id:'pushup',n:'Klik',coach:1,p:['chest','triceps'],s:['shoulders','abs'],hint:'Telefon na zem bokem k tobě, ať je vidět celé tělo.',steps:['Ruce o trochu širší než ramena, tělo v linii.','Lokty cca 45° od těla, hrudník skoro k zemi.','Vytlač se zpět nahoru.'],mist:['Prověšená záda','Zadek nahoře','Neúplný pohyb'],q:'klik správná technika'},
@@ -347,21 +345,19 @@ function body(p, s, m) {
     <path d="M ${o+36.2} 92.2 C ${o+34.2} 104 ${o+33.6} 118.5 ${o+34.8} 134.5 C ${o+35.4} 142.5 ${o+34.2} 152.5 ${o+33.8} 162.5 L ${o+29.5} 167.5 C ${o+28.2} 169 ${o+29.6} 171 ${o+33.5} 171 L ${o+45.2} 170.8 C ${o+47.2} 170.8 ${o+48.2} 169 ${o+48.4} 165.5 C ${o+49.2} 145 ${o+49.6} 122 ${o+50} 102 C ${o+50.4} 122 ${o+50.8} 145 ${o+51.6} 165.5 C ${o+51.8} 169 ${o+52.8} 170.8 ${o+54.8} 170.8 L ${o+66.5} 171 C ${o+70.4} 171 ${o+71.8} 169 ${o+70.5} 167.5 L ${o+66.2} 162.5 C ${o+65.8} 152.5 ${o+64.6} 142.5 ${o+65.2} 134.5 C ${o+66.4} 118.5 ${o+65.8} 104 ${o+63.8} 92.2"/>
   `;
 
-  const partColor = (k, idx) => {
-    const base = PALETTE[idx % PALETTE.length];
-    if (p.includes(k)) return base;
-    if (s.includes(k)) return `color-mix(in srgb, ${base} 52%, transparent)`;
-    return 'rgba(148,163,184,.12)';
+  const partColor = (k) => {
+    if (p.includes(k)) return '#3b82f6'; // hlavní partie - modrá
+    if (s.includes(k)) return '#f59e0b'; // vedlejší partie - oranžová
+    return '#10b981';                    // ostatní partie - zelená
   };
 
   const renderZones = (o, list) => allKeys
     .filter(k => list.includes(k))
     .map(k => {
-      const idx = allKeys.indexOf(k);
-      const col = partColor(k, idx);
-      const active = p.includes(k) || s.includes(k);
+      const col = partColor(k);
+      const op = p.includes(k) ? '.95' : s.includes(k) ? '.82' : '.16';
       return MUSCLE_ZONES[k]
-        .map(d => `<path d="${d}" transform="translate(${o} 0)" fill="${col}" fill-opacity="${active?'1':'.55'}" stroke="${sepStroke}" stroke-width="1.35"/>`)
+        .map(d => `<path d="${d}" transform="translate(${o} 0)" fill="${col}" fill-opacity="${op}" stroke="${sepStroke}" stroke-width="1.35"/>`)
         .join('');
     }).join('');
 
@@ -530,7 +526,7 @@ $('app').addEventListener('click',async e=>{
   else if(a==='fin'){requestFinishWorkout();return}
   else if(a==='dis'){if(confirm('Zahodit trénink?')){D.a=null;rest(0)}}
   else if(a==='pause_list'){if(D.a&&!D.a.paused){D.a.elapsed=Date.now()-D.a.t0;D.a.paused=true;save();view()}return}
-  else if(a==='resume_list'){if(D.a&&!D.a.paused){D.a.t0=Date.now()-D.a.elapsed;D.a.paused=false;save();view()}return}
+  else if(a==='resume_list'){if(D.a&&D.a.paused){D.a.t0=Date.now()-D.a.elapsed;D.a.paused=false;save();view()}return}
   else if(a==='resume'){D.a.t0=Date.now()-D.a.elapsed;D.a.paused=false;save();view();play();return}
   else if(a==='sr'){const n=prompt('Název rutiny:',D.a.name);if(n)D.r.push({name:n,env:'mix',ex:D.a.ex.map(x=>({id:x.id,...cf(x),sets:x.s.length}))})}
   else if(a==='wd'){if(confirm('Smazat trénink z historie?'))D.w.splice(i,1)}

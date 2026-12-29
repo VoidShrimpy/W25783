@@ -135,17 +135,17 @@ label .ic{width:18px;height:18px;display:inline-block;margin:0 4px 2px 0;vertica
 .bg1.on .bc{background:var(--ac);border-color:transparent;box-shadow:0 4px 16px color-mix(in srgb,var(--ac) 40%,transparent)}
 
 .ch{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;margin:2px 2px 2px 0;cursor:pointer}
-.ch.p{background:rgba(239,68,68,.18);color:#fca5a5;border-color:rgba(239,68,68,.4)}
-.ch.s2{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(245,158,11,.4)}
-.ch.o2{background:rgba(20,184,166,.16);color:#5eead4;border-color:rgba(20,184,166,.35)}
+.ch.p{background:rgba(220,38,38,.2);color:#fca5a5;border-color:rgba(220,38,38,.45)}
+.ch.s2{background:rgba(245,158,11,.2);color:#fcd34d;border-color:rgba(245,158,11,.45)}
+.ch.o2{background:rgba(16,185,129,.2);color:#6ee7b7;border-color:rgba(16,185,129,.45)}
 .fl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 
-.bd{width:100%;max-width:320px;display:block;margin:8px auto;overflow:visible}
-.bd [stroke]{vector-effect:non-scaling-stroke;stroke-width:1.3px}
-.mf{width:152px}.mf .bd,.mf2 .bd{max-width:none;margin:0}
+.bd{width:100%;max-width:340px;display:block;margin:8px auto;overflow:visible}
+.bd [stroke]{vector-effect:non-scaling-stroke;stroke-width:1.25px}
+.mf{width:162px}.mf .bd,.mf2 .bd{max-width:none;margin:0}
 .mf .bd [stroke]{stroke-width:1px}
-.mf2{width:200px;margin:6px auto}
-.mf3{width:min(52vw,210px);margin:10px auto 0}
+.mf2{width:214px;margin:6px auto}
+.mf3{width:min(56vw,224px);margin:10px auto 0}
 
 .q{border-left:3px solid var(--ac);padding:4px 0 4px 14px;margin:16px 0;font-size:16px;color:var(--tx);opacity:.9}
 .lv{font-size:11px;font-weight:800;letter-spacing:2.5px;color:var(--mu)}
@@ -252,64 +252,64 @@ const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q
 const yid=u=>((u||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
 const ML={chest:'Hrudník',shoulders:'Ramena',biceps:'Biceps',triceps:'Triceps',forearms:'Předloktí',abs:'Břicho',quads:'Přední stehna',traps:'Trapézy',lats:'Záda (široké)',lower:'Spodní záda',glutes:'Hýždě',hams:'Zadní stehna',calves:'Lýtka'};
 
-/* Anatomické zóny s uceleným tvarem pro siluetu inspirovanou přiloženými náhledy */
+/* Anatomické zóny inspirované stylem Musclematics (přední i zadní pohled, výrazné svalové bříško a šlachovité dělení) */
 const MUSCLE_ZONES = {
   chest: [
-    'M36.5 34.5 Q43 32.8 49.2 35.4 L49.2 46.8 Q42.8 48.6 36.2 45.6 Z',
-    'M63.5 34.5 Q57 32.8 50.8 35.4 L50.8 46.8 Q57.2 48.6 63.8 45.6 Z'
+    'M35.8 34.0 Q43.2 32.0 49.4 35.0 L49.4 46.8 Q42.6 48.8 35.4 45.2 Z',
+    'M64.2 34.0 Q56.8 32.0 50.6 35.0 L50.6 46.8 Q57.4 48.8 64.6 45.2 Z'
   ],
   shoulders: [
-    'M25.5 33.2 Q19.2 35.8 16.5 44.5 L23.8 47.4 Q27.8 40.5 35.2 35.5 Z',
-    'M74.5 33.2 Q80.8 35.8 83.5 44.5 L76.2 47.4 Q72.2 40.5 64.8 35.5 Z'
+    'M24.8 32.8 Q18.0 35.8 15.2 45.2 L23.4 48.2 Q27.5 40.6 35.2 35.2 Z',
+    'M75.2 32.8 Q82.0 35.8 84.8 45.2 L76.6 48.2 Q72.5 40.6 64.8 35.2 Z'
   ],
   biceps: [
-    'M23.6 48.4 Q18.5 51.2 16.2 60.5 L22.2 63.2 Q25.8 56.2 27.2 49.4 Z',
-    'M76.4 48.4 Q81.5 51.2 83.8 60.5 L77.8 63.2 Q74.2 56.2 72.8 49.4 Z'
+    'M22.8 49.0 Q17.2 52.2 15.0 61.5 L21.6 64.0 Q25.4 56.8 26.8 49.8 Z',
+    'M77.2 49.0 Q82.8 52.2 85.0 61.5 L78.4 64.0 Q74.6 56.8 73.2 49.8 Z'
   ],
   triceps: [
-    'M24.2 48.8 Q19.4 52.8 17.0 61.5 L22.6 63.8 Q26.4 56.6 27.5 49.6 Z',
-    'M75.8 48.8 Q80.6 52.8 83.0 61.5 L77.4 63.8 Q73.6 56.6 72.5 49.6 Z'
+    'M23.5 49.4 Q18.2 53.8 15.8 62.6 L22.0 64.8 Q26.0 57.2 27.2 50.0 Z',
+    'M76.5 49.4 Q81.8 53.8 84.2 62.6 L78.0 64.8 Q74.0 57.2 72.8 50.0 Z'
   ],
   forearms: [
-    'M16.1 61.8 Q13.0 72.5 10.6 85.2 L16.8 85.4 Q19.8 74.2 22.0 64.4 Z',
-    'M83.9 61.8 Q87.0 72.5 89.4 85.2 L83.2 85.4 Q80.2 74.2 78.0 64.4 Z'
+    'M14.8 62.8 Q11.4 73.8 9.2 86.2 L16.2 86.5 Q19.2 75.0 21.4 65.2 Z',
+    'M85.2 62.8 Q88.6 73.8 90.8 86.2 L83.8 86.5 Q80.8 75.0 78.6 65.2 Z'
   ],
   abs: [
-    'M44.2 49.2 L49.2 49.2 L49.2 55.6 L44.5 55.6 Z',
-    'M50.8 49.2 L55.8 49.2 L55.5 55.6 L50.8 55.6 Z',
-    'M44.5 57.0 L49.2 57.0 L49.2 63.6 L44.9 63.6 Z',
-    'M50.8 57.0 L55.5 57.0 L55.1 63.6 L50.8 63.6 Z',
-    'M44.9 65.0 L49.2 65.0 L49.2 71.8 L45.3 71.8 Z',
-    'M50.8 65.0 L55.1 65.0 L54.7 71.8 L50.8 71.8 Z',
-    'M45.3 73.2 L49.2 73.2 L49.2 79.4 L45.8 79.4 Z',
-    'M50.8 73.2 L54.7 73.2 L54.2 79.4 L50.8 79.4 Z'
+    'M43.8 48.8 L49.4 48.8 L49.4 55.4 L44.2 55.4 Z',
+    'M50.6 48.8 L56.2 48.8 L55.8 55.4 L50.6 55.4 Z',
+    'M44.2 56.8 L49.4 56.8 L49.4 63.6 L44.6 63.6 Z',
+    'M50.6 56.8 L55.8 56.8 L55.4 63.6 L50.6 63.6 Z',
+    'M44.6 65.0 L49.4 65.0 L49.4 72.0 L45.0 72.0 Z',
+    'M50.6 65.0 L55.4 65.0 L55.0 72.0 L50.6 72.0 Z',
+    'M45.0 73.4 L49.4 73.4 L49.4 79.8 L45.6 79.8 Z',
+    'M50.6 73.4 L55.0 73.4 L54.4 79.8 L50.6 79.8 Z'
   ],
   quads: [
-    'M36.0 95.8 Q42.5 94.2 49.1 97.2 L48.0 137.5 Q41.5 140.8 34.8 136.5 Z',
-    'M64.0 95.8 Q57.5 94.2 50.9 97.2 L52.0 137.5 Q58.5 140.8 65.2 136.5 Z'
+    'M35.4 95.8 Q42.4 94.0 49.2 97.2 L48.0 137.8 Q41.2 141.2 34.2 136.6 Z',
+    'M64.6 95.8 Q57.6 94.0 50.8 97.2 L52.0 137.8 Q58.8 141.2 65.8 136.6 Z'
   ],
   calves: [
-    'M34.8 139.5 Q41.5 138.6 48.0 141.2 L46.4 165.5 Q40.2 168.8 34.0 165.0 Z',
-    'M65.2 139.5 Q58.5 138.6 52.0 141.2 L53.6 165.5 Q59.8 168.8 66.0 165.0 Z'
+    'M34.2 139.8 Q41.2 138.8 48.0 141.4 L46.2 166.2 Q40.0 169.5 33.4 165.6 Z',
+    'M65.8 139.8 Q58.8 138.8 52.0 141.4 L53.8 166.2 Q60.0 169.5 66.6 165.6 Z'
   ],
   traps: [
-    'M44.5 25.2 L55.5 25.2 L64.5 34.4 L35.5 34.4 Z'
+    'M44.2 24.8 L55.8 24.8 L64.8 34.2 L35.2 34.2 Z'
   ],
   lats: [
-    'M35.5 36.0 L49.2 36.0 L49.2 59.5 L37.2 59.5 Z',
-    'M64.5 36.0 L50.8 36.0 L50.8 59.5 L62.8 59.5 Z'
+    'M35.2 35.8 L49.4 35.8 L49.4 59.8 L36.8 59.8 Z',
+    'M64.8 35.8 L50.6 35.8 L50.6 59.8 L63.2 59.8 Z'
   ],
   lower: [
-    'M37.2 61.0 L49.2 61.0 L49.2 75.5 L38.0 75.5 Z',
-    'M62.8 61.0 L50.8 61.0 L50.8 75.5 L62.0 75.5 Z'
+    'M36.8 61.2 L49.4 61.2 L49.4 75.8 L37.8 75.8 Z',
+    'M63.2 61.2 L50.6 61.2 L50.6 75.8 L62.2 75.8 Z'
   ],
   glutes: [
-    'M37.4 77.2 Q43.2 76.0 49.2 79.0 L49.2 95.0 Q42.2 97.8 36.8 94.2 Z',
-    'M62.6 77.2 Q56.8 76.0 50.8 79.0 L50.8 95.0 Q57.8 97.8 63.2 94.2 Z'
+    'M37.0 77.2 Q43.2 75.8 49.4 79.0 L49.4 95.2 Q42.0 98.2 36.2 94.2 Z',
+    'M63.0 77.2 Q56.8 75.8 50.6 79.0 L50.6 95.2 Q58.0 98.2 63.8 94.2 Z'
   ],
   hams: [
-    'M36.0 96.8 Q42.5 95.4 49.1 98.0 L48.0 137.5 Q41.5 140.8 34.8 136.5 Z',
-    'M64.0 96.8 Q57.5 95.4 50.9 98.0 L52.0 137.5 Q58.5 140.8 65.2 136.5 Z'
+    'M35.4 96.8 Q42.4 95.2 49.2 98.0 L48.0 137.8 Q41.2 141.2 34.2 136.6 Z',
+    'M64.6 96.8 Q57.6 95.2 50.8 98.0 L52.0 137.8 Q58.8 141.2 65.8 136.6 Z'
   ]
 };
 
@@ -328,9 +328,9 @@ let BN=0;
 
 function body(p, s, m, o = []) {
   const u = ++BN;
-  const stroke = m ? 'rgba(255,255,255,.78)' : '#cbd5e1';
-  const fillBase = m ? 'rgba(255,255,255,.08)' : 'rgba(148,163,184,.12)';
-  const sepStroke = m ? 'var(--bg)' : 'var(--cd)';
+  const stroke = m ? 'rgba(241,245,249,.86)' : '#d1d5db';
+  const fillBase = m ? 'rgba(203,213,225,.16)' : 'rgba(156,163,175,.22)';
+  const sepStroke = m ? '#e2e8f0' : '#cbd5e1';
   const frontOffset = 0;
   const backOffset = 132;
 
@@ -338,29 +338,31 @@ function body(p, s, m, o = []) {
   const back  = ['shoulders','triceps','forearms','traps','lats','lower','glutes','hams','calves'];
   const allKeys = Object.keys(MUSCLE_ZONES);
 
-  /* Silueta inspirovaná přiloženými náhledy: hladké, čisté kontury hlavy, krku, ramen, trupu, paží a nohou */
-  const figurePath = o => `
-    <path d="M ${o+50} 4.8 C ${o+44.5} 4.8 ${o+41.5} 9.2 ${o+41.5} 14.8 C ${o+41.5} 19.4 ${o+44.8} 22.8 ${o+46.2} 25.0 L ${o+53.8} 25.0 C ${o+55.2} 22.8 ${o+58.5} 19.4 ${o+58.5} 14.8 C ${o+58.5} 9.2 ${o+55.5} 4.8 ${o+50} 4.8 Z"/>
-    <path d="M ${o+46.0} 24.5 L ${o+45.4} 30.2 L ${o+54.6} 30.2 L ${o+54.0} 24.5 Z"/>
-    <path d="M ${o+45.4} 29.8 C ${o+36.5} 31.8 ${o+29.5} 32.5 ${o+23.5} 34.8 C ${o+17.5} 37.2 ${o+14.5} 43.5 ${o+12.2} 56.5 C ${o+10.0} 69.5 ${o+8.5} 80.0 ${o+7.8} 88.5 C ${o+7.5} 91.5 ${o+12.2} 92.2 ${o+15.2} 89.8 C ${o+16.8} 88.2 ${o+18.0} 83.0 ${o+19.4} 75.5 C ${o+21.6} 64.0 ${o+24.2} 54.5 ${o+27.5} 47.2 C ${o+28.8} 57.5 ${o+32.5} 65.5 ${o+36.8} 71.0 C ${o+37.5} 78.5 ${o+36.5} 87.5 ${o+35.5} 95.2 C ${o+43.5} 98.8 ${o+56.5} 98.8 ${o+64.5} 95.2 C ${o+63.5} 87.5 ${o+62.5} 78.5 ${o+63.2} 71.0 C ${o+67.5} 65.5 ${o+71.2} 57.5 ${o+72.5} 47.2 C ${o+75.8} 54.5 ${o+78.4} 64.0 ${o+80.6} 75.5 C ${o+82.0} 83.0 ${o+83.2} 88.2 ${o+84.8} 89.8 C ${o+87.8} 92.2 ${o+92.5} 91.5 ${o+92.2} 88.5 C ${o+91.5} 80.0 ${o+90.0} 69.5 ${o+87.8} 56.5 C ${o+85.5} 43.5 ${o+82.5} 37.2 ${o+76.5} 34.8 C ${o+70.5} 32.5 ${o+63.5} 31.8 ${o+54.6} 29.8 Z"/>
-    <path d="M ${o+35.5} 94.8 C ${o+33.2} 108.0 ${o+32.5} 123.5 ${o+34.0} 140.5 C ${o+34.8} 149.0 ${o+33.4} 159.0 ${o+32.8} 168.5 L ${o+27.5} 173.5 C ${o+26.0} 175.0 ${o+27.8} 176.8 ${o+32.2} 176.8 L ${o+45.0} 176.6 C ${o+47.2} 176.6 ${o+48.2} 174.8 ${o+48.5} 170.8 C ${o+49.2} 149.0 ${o+49.6} 125.0 ${o+50} 104.5 C ${o+50.4} 125.0 ${o+50.8} 149.0 ${o+51.5} 170.8 C ${o+51.8} 174.8 ${o+52.8} 176.6 ${o+55.0} 176.6 L ${o+67.8} 176.8 C ${o+72.2} 176.8 ${o+74.0} 175.0 ${o+72.5} 173.5 L ${o+67.2} 168.5 C ${o+66.6} 159.0 ${o+65.2} 149.0 ${o+66.0} 140.5 C ${o+67.5} 123.5 ${o+66.8} 108.0 ${o+64.5} 94.8"/>
+  const figurePath = off => `
+    <path d="M ${off+50} 4.5 C ${off+44.2} 4.5 ${off+41.2} 9.0 ${off+41.2} 14.8 C ${off+41.2} 19.6 ${off+44.6} 23.0 ${off+46.0} 25.2 L ${off+54.0} 25.2 C ${off+55.4} 23.0 ${off+58.8} 19.6 ${off+58.8} 14.8 C ${off+58.8} 9.0 ${off+55.8} 4.5 ${off+50} 4.5 Z"/>
+    <path d="M ${off+45.8} 24.8 L ${off+45.2} 30.4 L ${off+54.8} 30.4 L ${off+54.2} 24.8 Z"/>
+    <path d="M ${off+45.2} 30.0 C ${off+36.2} 32.0 ${off+29.0} 32.8 ${off+23.0} 35.0 C ${off+17.0} 37.5 ${off+13.8} 44.0 ${off+11.5} 57.2 C ${off+9.2} 70.4 ${off+7.8} 80.8 ${off+7.0} 89.2 C ${off+6.8} 92.2 ${off+11.6} 93.0 ${off+14.8} 90.5 C ${off+16.4} 88.8 ${off+17.6} 83.5 ${off+19.0} 76.0 C ${off+21.2} 64.5 ${off+23.8} 54.8 ${off+27.2} 47.5 C ${off+28.5} 58.0 ${off+32.2} 66.0 ${off+36.6} 71.5 C ${off+37.4} 79.0 ${off+36.4} 88.0 ${off+35.4} 95.8 C ${off+43.5} 99.4 ${off+56.5} 99.4 ${off+64.6} 95.8 C ${off+63.6} 88.0 ${off+62.6} 79.0 ${off+63.4} 71.5 C ${off+67.8} 66.0 ${off+71.5} 58.0 ${off+72.8} 47.5 C ${off+76.2} 54.8 ${off+78.8} 64.5 ${off+81.0} 76.0 C ${off+82.4} 83.5 ${off+83.6} 88.8 ${off+85.2} 90.5 C ${off+88.4} 93.0 ${off+93.2} 92.2 ${off+93.0} 89.2 C ${off+92.2} 80.8 ${off+90.8} 70.4 ${off+88.5} 57.2 C ${off+86.2} 44.0 ${off+83.0} 37.5 ${off+77.0} 35.0 C ${off+71.0} 32.8 ${off+63.8} 32.0 ${off+54.8} 30.0 Z"/>
+    <path d="M ${off+35.4} 95.2 C ${off+33.0} 108.5 ${off+32.2} 124.2 ${off+33.8} 141.2 C ${off+34.6} 149.8 ${off+33.2} 159.8 ${off+32.5} 169.2 L ${off+27.0} 174.2 C ${off+25.5} 175.8 ${off+27.5} 177.5 ${off+32.0} 177.5 L ${off+45.0} 177.2 C ${off+47.2} 177.2 ${off+48.2} 175.4 ${off+48.5} 171.4 C ${off+49.2} 149.8 ${off+49.6} 125.5 ${off+50} 105.0 C ${off+50.4} 125.5 ${off+50.8} 149.8 ${off+51.5} 171.4 C ${off+51.8} 175.4 ${off+52.8} 177.2 ${off+55.0} 177.2 L ${off+68.0} 177.5 C ${off+72.5} 177.5 ${off+74.5} 175.8 ${off+73.0} 174.2 L ${off+67.5} 169.2 C ${off+66.8} 159.8 ${off+65.4} 149.8 ${off+66.2} 141.2 C ${off+67.8} 124.2 ${off+67.0} 108.5 ${off+64.6} 95.2"/>
   `;
 
-  /* Jednotná barva pro každou roli: hlavní = červená, vedlejší = oranžová, ostatní = zelená */
+  /* Styl Musclematics: hlavní = červená (#dc2626), vedlejší = oranžová (#f59e0b), ostatní zapojené = zelená (#10b981) */
   const partColor = (k) => {
-    if (p.includes(k)) return '#ef4444';
+    if (p.includes(k)) return '#dc2626';
     if (s.includes(k)) return '#f59e0b';
-    return '#14b8a6';
+    if (o.includes(k)) return '#10b981';
+    return '#9ca3af';
   };
 
-  const renderZones = (o, list) => allKeys
+  const renderZones = (off, list) => allKeys
     .filter(k => list.includes(k))
     .map(k => {
       const col = partColor(k);
-      const isOther = Array.isArray(o) ? false : (o === frontOffset ? front : back).includes(k) && o.includes?.(k);
-      const op = p.includes(k) ? '.92' : s.includes(k) ? '.82' : '.36';
+      const isPrimary = p.includes(k);
+      const isSecondary = s.includes(k);
+      const isOther = o.includes(k);
+      const op = isPrimary ? '.94' : isSecondary ? '.88' : isOther ? '.82' : '.34';
       return MUSCLE_ZONES[k]
-        .map(d => `<path d="${d}" transform="translate(${o} 0)" fill="${col}" fill-opacity="${op}" stroke="${sepStroke}" stroke-width="1.2"/>`)
+        .map(d => `<path d="${d}" transform="translate(${off} 0)" fill="${col}" fill-opacity="${op}" stroke="${sepStroke}" stroke-width="1.15"/>`)
         .join('');
     }).join('');
 

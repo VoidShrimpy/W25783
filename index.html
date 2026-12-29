@@ -372,9 +372,9 @@ const MUSCLE_ZONES = {
     'M43.4 48.2 L49.6 48.2 L49.6 55.6 L43.8 55.6 Z',
     'M50.4 48.2 L56.6 48.2 L56.2 55.6 L50.4 55.6 Z',
     'M43.8 56.6 L49.6 56.6 L49.6 64.0 L44.2 64.0 Z',
-    'M50.4 56.6 L56.2 56.6 L55.8 64.0 L50.4 56.6 Z',
+    'M50.4 56.6 L56.2 56.6 L55.8 64.0 L50.4 64.0 Z',
     'M44.2 65.0 L49.6 65.0 L49.6 72.6 L44.6 72.6 Z',
-    'M50.4 65.0 L55.8 65.0 L55.4 72.6 L50.4 65.0 Z',
+    'M50.4 65.0 L55.8 65.0 L55.4 72.6 L50.4 72.6 Z',
     'M44.6 73.6 L49.6 73.6 L49.6 81.2 L45.2 81.2 Z',
     'M50.4 73.6 L55.4 73.6 L54.8 81.2 L50.4 73.6 Z',
     'M35.2 46.8 L43.4 48.2 L45.2 81.2 L36.6 86.0 Z',
@@ -603,7 +603,7 @@ function libDet(){
   const x=ex(lib),v=D.v[lib]||[],steps=x.steps||[],mist=x.mist||[];
   return `<button class="s" data-a="lb" aria-label="Zpět">${I('back')}</button><h1>${x.n}</h1>
   <div class="row" style="align-items:center"><div class="fl" style="flex:1">${chips(x)}</div>${ZE===lib?'':`<button class="s" data-a="ze" aria-label="Upravit zvýraznění">${I('edit')}</button>`}${CE===lib?'':`<button class="s" data-a="ce_open" aria-label="Upravit cvik a popis">${I('newlist')}</button>`}</div>
-  <div class="c"><h2>Náhled cviku (pohled ze šikma)</h2>${staticAngleArt(x.id,x)}<div class="mf2" style="margin-top:8px">${body(x.p,x.s,0,x.o||[])}</div></div>
+  <div class="c"><h2>Svalové partie &amp; náhled cviku (ze šikma)</h2><div class="mf2">${body(x.p,x.s,0,x.o||[])}</div>${staticAngleArt(x.id,x)}</div>
   ${ZE===lib?zoneEditor(x):''}
   ${CE===lib?coachEditor(x):''}
   <div class="c"><b>Jak na to</b>${steps.length?`<ol>${steps.map((s,i)=>`<li>${s} <button class="d" style="padding:2px 8px;min-height:28px;font-size:12px" data-a="del_step" data-i="${i}" aria-label="Smazat krok">${I('trash')}</button></li>`).join('')}</ol>`:'<p class="mu">Zatím žádné kroky.</p>'}<input id="ns_txt" placeholder="Nový krok / věta jak na to..."><button class="s" data-a="add_step" aria-label="Přidat krok">${I('plus')} Přidat krok</button></div>
@@ -882,7 +882,6 @@ function endPlay(done){clearInterval(PT);PL=null;$('pl').classList.add('hide');$
 let PV=null;
 const CK='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-/* Statický obrázek cviku ze šikma (3/4 perspektiva + podlaha + osa/činka/lavice dle skupiny) */
 function staticAngleArt(id, info){
   const primary=(info&&info.p&&info.p[0])||'quads';
   let scene='squat', label='Pohled ze šikma (3/4)';
@@ -952,6 +951,16 @@ function staticAngleArt(id, info){
     <div class="angled-cap"><span>${label}</span><span>Statický náhled</span></div>
   </div>`;
 }
+
+setInterval(()=>{
+  if(PL&&PL.dur&&!PL.p){
+    const f=$('fl');
+    if(f){
+      const el=PL.dur*1000-(PL.end-Date.now());
+      f.style.transform='scaleY('+Math.min(1,Math.max(0,el/(PL.dur*1000)))+')';
+    }
+  }
+},100);
 
 function chime(t){if(t==='work'){beep(1000,.15);setTimeout(()=>beep(1500,.4),190)}else if(t==='rest'){beep(520,.6)}else if(t==='end'){[800,1000,1300,1700].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*230))}else beep(800,.3)}
 function preview(){const r=D.r[PV];return `<div class="row"><button class="s" data-q="pb" aria-label="Zpět">${I('back')}</button><h2 style="flex:1;text-align:center;margin:0">${r.name}</h2><button class="s" data-q="fv" data-i="${PV}" aria-label="Oblíbené">${I(r.fav?'starf':'star')}</button></div><div class="mu" style="margin:12px 0"><b>${r.tabata?'Tabata':'Seznam'}</b> · ${I('clock')} ${est(r)} min · ${I('work')} ${r.ex.length}</div>

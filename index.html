@@ -96,7 +96,7 @@ label .ic{width:18px;height:18px;display:inline-block;margin:0 4px 2px 0;vertica
   border:1px solid var(--line);
   border-radius:14px;
   padding:8px 10px;
-  margin:8px 0 4px;
+  margin:8px 0 6px;
   touch-action:pan-y;
   user-select:none;
 }
@@ -161,7 +161,7 @@ label .ic{width:18px;height:18px;display:inline-block;margin:0 4px 2px 0;vertica
 .ch{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:600;margin:2px 2px 2px 0;cursor:pointer}
 .ch.p{background:rgba(220,38,38,.22);color:#fca5a5;border-color:rgba(220,38,38,.48)}
 .ch.s2{background:rgba(245,158,11,.22);color:#fcd34d;border-color:rgba(245,158,11,.48)}
-.ch.o2{background:rgba(167,243,208,.18);color:#d1fae5;border-color:rgba(167,243,208,.35)}
+.ch.o2{background:rgba(187,247,208,.16);color:#dcfce7;border-color:rgba(187,247,208,.34)}
 .fl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 
 .bd{width:100%;max-width:360px;display:block;margin:8px auto;overflow:visible}
@@ -169,7 +169,6 @@ label .ic{width:18px;height:18px;display:inline-block;margin:0 4px 2px 0;vertica
 .mf{width:170px}.mf .bd,.mf2 .bd{max-width:none;margin:0}
 .mf .bd [stroke]{stroke-width:1px}
 .mf2{width:228px;margin:6px auto}
-.mf3{width:min(62vw,238px);margin:10px auto 0}
 
 .multi-pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .mp-btn{
@@ -293,7 +292,6 @@ const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const yid=u=>((u||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
 
-/* Řazení od hlavy k patě */
 const ML_ORDER=['traps','shoulders','chest','biceps','triceps','forearms','abs','lats','lower','glutes','quads','hams','calves'];
 const ML={
   traps:'Trapézy (hlava/krk)',
@@ -316,11 +314,8 @@ const bodyRank=x=>{
   return idx<0?999:idx;
 };
 
-/* Kompletní pokrytí celé svalnaté siluety zepředu i zezadu bez prázdných míst */
 const MUSCLE_ZONES = {
-  traps: [
-    'M43.8 24.4 L56.2 24.4 L66.5 34.4 L33.5 34.4 Z'
-  ],
+  traps: ['M43.8 24.4 L56.2 24.4 L66.5 34.4 L33.5 34.4 Z'],
   shoulders: [
     'M23.5 32.5 Q16.5 36.2 14.0 46.8 L23.5 49.4 Q28.0 40.5 35.8 34.8 Z',
     'M76.5 32.5 Q83.5 36.2 86.0 46.8 L76.5 49.4 Q72.0 40.5 64.2 34.8 Z'
@@ -345,7 +340,7 @@ const MUSCLE_ZONES = {
     'M43.4 48.2 L49.6 48.2 L49.6 55.6 L43.8 55.6 Z',
     'M50.4 48.2 L56.6 48.2 L56.2 55.6 L50.4 55.6 Z',
     'M43.8 56.6 L49.6 56.6 L49.6 64.0 L44.2 64.0 Z',
-    'M50.4 56.6 L56.2 56.6 L55.8 64.0 L50.4 56.6 Z',
+    'M50.4 56.6 L56.2 56.6 L55.8 64.0 L50.4 64.0 Z',
     'M44.2 65.0 L49.6 65.0 L49.6 72.6 L44.6 72.6 Z',
     'M50.4 65.0 L55.8 65.0 L55.4 72.6 L50.4 72.6 Z',
     'M44.6 73.6 L49.6 73.6 L49.6 81.2 L45.2 81.2 Z',
@@ -398,16 +393,15 @@ function getBodyTypeConfig(){
   if(bt==='best'){
     const bestEx=ex(D.cfg?.bestExercise||'squat')||EX[0];
     return {
-      label:'Dle nejefektivnějšího cviku ('+bestEx.n+')',
       scaleX:1.03,
       boostP:bestEx.p||[],
       boostS:bestEx.s||[],
       boostO:bestEx.o||[]
     };
   }
-  if(bt==='power')return {label:'Silový / mohutnější',scaleX:1.06,boostP:[],boostS:[],boostO:[]};
-  if(bt==='lean')return {label:'Štíhlý / atletický',scaleX:0.97,boostP:[],boostS:[],boostO:[]};
-  return {label:'Klasický svalnatý (Musclematics)',scaleX:1.0,boostP:[],boostS:[],boostO:[]};
+  if(bt==='power')return {scaleX:1.06,boostP:[],boostS:[],boostO:[]};
+  if(bt==='lean')return {scaleX:0.97,boostP:[],boostS:[],boostO:[]};
+  return {scaleX:1.0,boostP:[],boostS:[],boostO:[]};
 }
 
 function body(p, s, m, o = []) {
@@ -435,14 +429,13 @@ function body(p, s, m, o = []) {
     <path d="M ${off+35.4} 95.4 C ${off+33.0} 108.8 ${off+32.2} 124.5 ${off+33.8} 141.5 C ${off+34.6} 150.0 ${off+33.2} 160.0 ${off+32.4} 170.5 L ${off+26.8} 175.0 C ${off+25.4} 176.2 ${off+27.5} 177.8 ${off+32.0} 177.8 L ${off+45.2} 177.5 C ${off+47.4} 177.5 ${off+48.4} 175.6 ${off+48.6} 171.6 C ${off+49.2} 150.0 ${off+49.6} 125.8 ${off+50} 105.2 C ${off+50.4} 125.8 ${off+50.8} 150.0 ${off+51.4} 171.6 C ${off+51.6} 175.6 ${off+52.6} 177.5 ${off+54.8} 177.5 L ${off+68.0} 177.8 C ${off+72.5} 177.8 ${off+74.6} 176.2 ${off+73.2} 175.0 L ${off+67.6} 170.5 C ${off+66.8} 160.0 ${off+65.4} 150.0 ${off+66.2} 141.5 C ${off+67.8} 124.5 ${off+67.0} 108.8 ${off+64.6} 95.4"/>
   `;
 
-  /* Hlavní = sytá červená, vedlejší = oranžová, ostatní procvičované = světlejší tlumená zelená, zbytek siluety = šedý svalový podklad */
   const renderZones = (off, list) => allKeys
     .filter(k => list.includes(k))
     .map(k => {
       let col = '#64748b', op = '.52';
       if (effP.includes(k)) { col = '#dc2626'; op = '.96'; }
       else if (effS.includes(k)) { col = '#f59e0b'; op = '.88'; }
-      else if (effO.includes(k)) { col = '#86efac'; op = '.58'; }
+      else if (effO.includes(k)) { col = '#bbf7d0'; op = '.52'; }
       return MUSCLE_ZONES[k]
         .map(d => `<path d="${d}" transform="translate(${off+50} 0) scale(${sx} 1) translate(${-50} 0)" fill="${col}" fill-opacity="${op}" stroke="${sepStroke}" stroke-width="1.05"/>`)
         .join('');
@@ -507,14 +500,14 @@ function settings(){
   const c=D.cfg,all=ALL(),bt=c.bodyType||'athletic',cb=c.customBody||{scaleX:1,boostP:[],boostS:[],boostO:[]};
   return `<h1>Nastavení</h1>
 <div class="c"><h2>Typ postavy</h2>
-<label>Styl / typ postavy<select data-cfg="bodyType">
+<label>Typ postavy<select data-cfg="bodyType">
   <option value="athletic" ${bt==='athletic'?'selected':''}>Klasický svalnatý (Musclematics)</option>
   <option value="lean" ${bt==='lean'?'selected':''}>Štíhlý / atletický</option>
   <option value="power" ${bt==='power'?'selected':''}>Mohutnější / silový</option>
-  <option value="best" ${bt==='best'?'selected':''}>Dle nejefektivnějšího cviku (upravitelné)</option>
+  <option value="best" ${bt==='best'?'selected':''}>Dle nejefektivnějšího cvičení (upravitelné)</option>
   <option value="custom" ${bt==='custom'?'selected':''}>Vlastní typ postavy</option>
 </select></label>
-${bt==='best'?`<label>Nejefektivnější cvik<select data-cfg="bestExercise">${all.map(x=>`<option value="${x.id}" ${(c.bestExercise||'squat')===x.id?'selected':''}>${x.n}</option>`).join('')}</select></label>`:''}
+${bt==='best'?`<label>Nejefektivnější cvičení<select data-cfg="bestExercise">${all.map(x=>`<option value="${x.id}" ${(c.bestExercise||'squat')===x.id?'selected':''}>${x.n}</option>`).join('')}</select></label>`:''}
 ${bt==='custom'?`<div class="g2" style="margin-top:8px">
   <label>Šířka postavy (${Math.round((cb.scaleX||1)*100)}%)<input type="range" min="0.88" max="1.15" step="0.01" data-cb="scaleX" value="${cb.scaleX||1}"></label>
   <label>Hlavní zvýrazněný sval<select data-cb="p0"><option value="">— žádný —</option>${ML_ORDER.map(k=>`<option value="${k}" ${(cb.boostP&&cb.boostP[0])===k?'selected':''}>${ML[k]}</option>`).join('')}</select></label>
@@ -683,7 +676,6 @@ $('app').addEventListener('click',async e=>{
   else if(a==='vr')D.v[lib].splice(i,1);
   save();view()});
 
-/* Posun do stran mezi sériemi */
 let swipeStartX=0,swipeExIdx=null;
 $('app').addEventListener('touchstart',e=>{
   const box=e.target.closest('[data-swipe-ex]');
@@ -914,7 +906,6 @@ function ptick(){if(!PL)return;
   if(left<=3&&left>0&&PL.lb!==left){PL.lb=left;beep(880,.15)}
   if(left<=0)adv(1)}
 
-/* V Tabatě náhled cviku místo mapy svalů + přechod do zásobníku cviků */
 function renderPL(){const s=cur(),A=D.a,nx=PL.st.slice(PL.k+1).find(t=>t.t==='work'),sd=s.t==='work'?s:nx;if(!sd)return;
   const e=A.ex[sd.i],x=ex(e.id),q=e.s[sd.j],[col]=PC[s.t],reps=s.t==='work'&&!s.dur,
   left=s.dur?Math.max(0,PL.p?Math.ceil(PL.rem/1000):Math.ceil((PL.end-Date.now())/1000)):0,
@@ -1062,7 +1053,7 @@ function saveCustomEx(obj){
   save();
 }
 function zoneEditor(x){
-  return `<div class="c"><h2>Upravit zvýraznění</h2><p class="mu">Červená = hlavní, oranžová = vedlejší, světlá = ostatní zapojené (můžeš přidat více svalů do každé kategorie).</p>
+  return `<div class="c"><h2>Upravit zvýraznění</h2><p class="mu">Hlavní svaly jsou syté, vedlejší oranžové a ostatní světlejší (můžeš přidat více svalů do každé kategorie).</p>
 ${ML_ORDER.map(k=>`<button class="${ZEEDIT.p.includes(k)?'':'s'}" data-a="zp" data-k="${k}" aria-label="Hlavní ${ML[k]}">${ML[k]} · hlavní</button><button class="${ZEEDIT.s.includes(k)?'':'s'}" data-a="zs" data-k="${k}" aria-label="Vedlejší ${ML[k]}">${ML[k]} · vedlejší</button><button class="${(ZEEDIT.o||[]).includes(k)?'':'s'}" data-a="zo" data-k="${k}" aria-label="Ostatní ${ML[k]}">${ML[k]} · ostatní</button>`).join('')}
 <div class="row" style="margin-top:12px"><button data-a="zsave" aria-label="Uložit">${I('save')} Uložit</button><button class="s" data-a="zclose" aria-label="Zrušit">${I('close')} Zrušit</button></div></div>`
 }

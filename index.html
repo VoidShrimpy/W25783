@@ -286,16 +286,17 @@ nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stro
 #pl .pl-prog i{display:block;height:100%;background:var(--ac);border-radius:999px;transition:width .3s ease}
 
 .angled-card{
-  background:var(--cd);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
   border:1px solid var(--line);
-  border-radius:18px;
-  padding:10px 12px;
-  margin:8px auto;
-  max-width:320px;
+  border-radius:20px;
+  padding:12px 14px;
+  margin:8px auto 12px;
+  max-width:340px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
 }
 .angled-svg{
   width:100%;
-  max-height:190px;
+  max-height:200px;
   display:block;
   margin:0 auto;
 }
@@ -305,19 +306,21 @@ nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stro
   align-items:center;
   font-size:12px;
   color:var(--mu);
-  margin-top:4px;
+  margin-top:6px;
+  padding-top:6px;
+  border-top:1px solid var(--line);
 }
 .tabata-anim-box{
   width:100%;
-  max-width:270px;
-  margin:8px auto 4px;
+  max-width:280px;
+  margin:8px auto 6px;
 }
 .tabata-anim-box .angled-card{
   padding:8px 10px;
   margin:0;
 }
 .tabata-anim-box .angled-svg{
-  max-height:142px;
+  max-height:146px;
 }
 
 #dm,#pk{position:fixed;inset:0;background:var(--bg);z-index:12;overflow:auto;padding:calc(env(safe-area-inset-top) + 16px) 18px 40px}
@@ -618,7 +621,12 @@ function libDet(){
   const x=ex(lib),v=D.v[lib]||[],steps=x.steps||[],mist=x.mist||[];
   return `<button class="s" data-a="lb" aria-label="Zpět">${I('back')}</button><h1>${x.n}</h1>
   <div class="row" style="align-items:center"><div class="fl" style="flex:1">${chips(x)}</div>${ZE===lib?'':`<button class="s" data-a="ze" aria-label="Upravit zvýraznění">${I('edit')}</button>`}${CE===lib?'':`<button class="s" data-a="ce_open" aria-label="Upravit cvik a popis">${I('newlist')}</button>`}</div>
-  <div class="c"><h2>Svalové partie &amp; náhled cviku (3/4 pohled ze šikma)</h2><div class="mf2">${body(x.p,x.s,0,x.o||[])}</div>${staticAngleArt(x.id,x)}</div>
+  <div class="c">
+    <h2>Provedení cviku</h2>
+    ${staticAngleArt(x.id,x)}
+    <h2 style="margin-top:14px">Zvýrazněné svalové partie</h2>
+    <div class="mf2">${body(x.p,x.s,0,x.o||[])}</div>
+  </div>
   ${ZE===lib?zoneEditor(x):''}
   ${CE===lib?coachEditor(x):''}
   <div class="c"><b>Jak na to</b>${steps.length?`<ol>${steps.map((s,i)=>`<li>${s} <button class="d" style="padding:2px 8px;min-height:28px;font-size:12px" data-a="del_step" data-i="${i}" aria-label="Smazat krok">${I('trash')}</button></li>`).join('')}</ol>`:'<p class="mu">Zatím žádné kroky.</p>'}<input id="ns_txt" placeholder="Nový krok / věta jak na to..."><button class="s" data-a="add_step" aria-label="Přidat krok">${I('plus')} Přidat krok</button></div>
@@ -808,6 +816,7 @@ function active(){
     const x=ex(e.id),tm=cf(e).mode==='time',activeSet=Math.min(CUR_SET[i]??0,Math.max(0,e.s.length-1));
     return `<div class="c">
       <div class="row"><b style="color:var(--ac);font-size:18px;flex:1">${x.n}</b><button class="d" data-a="xe" data-i="${i}" aria-label="Odebrat">${I('trash')}</button></div>
+      ${staticAngleArt(x.id,x)}
       <div class="mf2">${body(x.p,x.s,0,x.o||[])}</div>
       <div class="set-carousel" data-swipe-ex="${i}">
         <button class="s" style="min-height:36px;padding:4px 10px" data-a="set_prev" data-i="${i}" aria-label="Předchozí série">${I('back')}</button>
@@ -838,7 +847,7 @@ function editor(){const r=ED.r;
 return `<div class="row"><button class="s" data-q="cancel" aria-label="Zrušit">${I('close')}</button><h2 style="flex:1;text-align:center;margin:0">${ED.i<0?I('newlist'):I('edit')}</h2><button data-q="save" aria-label="Uložit">${I('save')}</button></div>
 <input data-e="name" value="${r.name}" placeholder="Název rutiny" style="margin-top:12px;font-size:19px;font-weight:700"><label>Prostředí<select data-e="env"><option value="gym" ${r.env==='gym'?'selected':''}>Posilovna</option><option value="outdoor" ${r.env==='outdoor'?'selected':''}>Venku</option><option value="mix" ${r.env==='mix'?'selected':''}>Mix</option></select></label><div class="mu">Odhad: ~${est(r)} min</div>
 ${r.ex.map((c,i)=>`<div class="c"><div class="row"><b style="color:var(--ac);flex:1">${ex(c.id).n}</b><button class="s" data-q="up" data-i="${i}" aria-label="Výš">${I('up')}</button><button class="s" data-q="dn" data-i="${i}" aria-label="Níž">${I('down')}</button><button class="d" data-q="rm" data-i="${i}" aria-label="Odebrat">${I('trash')}</button></div>
-<div class="mf2">${body(ex(c.id).p,ex(c.id).s,0,ex(c.id).o||[])}</div><div class="g2"><label>${I('sets')} Série<input type="number" inputmode="numeric" data-e="sets" data-i="${i}" value="${c.sets}"></label><div class="seg"><button class="${c.mode==='reps'?'':'s'}" data-q="md" data-i="${i}" data-v="reps" aria-label="Opakování">${I('rep')}</button><button class="${c.mode==='time'?'':'s'}" data-q="md" data-i="${i}" data-v="time" aria-label="Čas">${I('clock')}</button></div>
+${staticAngleArt(c.id,ex(c.id))}<div class="mf2">${body(ex(c.id).p,ex(c.id).s,0,ex(c.id).o||[])}</div><div class="g2"><label>${I('sets')} Série<input type="number" inputmode="numeric" data-e="sets" data-i="${i}" value="${c.sets}"></label><div class="seg"><button class="${c.mode==='reps'?'':'s'}" data-q="md" data-i="${i}" data-v="reps" aria-label="Opakování">${I('rep')}</button><button class="${c.mode==='time'?'':'s'}" data-q="md" data-i="${i}" data-v="time" aria-label="Čas">${I('clock')}</button></div>
 ${c.mode==='time'?`<label>${I('clock')} Čas (s)<input type="number" inputmode="numeric" data-e="work" data-i="${i}" value="${c.work}"></label>`:`<label>${I('rep')} Opakování<input type="number" inputmode="numeric" list="reps-${i}" data-e="reps" data-i="${i}" value="${c.reps}">${repsList('reps-'+i,ex(c.id))}</label>`}
 <label>${I('kg')} Výchozí váha (kg)${weightSelect(c.kg,`data-e="kg" data-i="${i}"`)}</label>
 <label>${I('rest')} Pauza (s)<input type="number" inputmode="numeric" data-e="rest" data-i="${i}" value="${c.rest}"></label><label>${I('rest')}${I('next')} Mezi cviky (s)<input type="number" inputmode="numeric" data-e="rest2" data-i="${i}" value="${c.rest2}"></label></div></div>`).join('')}
@@ -918,73 +927,121 @@ function endPlay(done){clearInterval(PT);PL=null;$('pl').classList.add('hide');$
 let PV=null;
 const CK='<svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-/* Statický 3/4 pohled ze šikma se svalnatou postavou (bez stickmanů, bez animací) */
+/* Statický obrázek provedení cviku (svalnatá postava + náčiní/lavice/osa, bez stickmanů) */
 function staticAngleArt(id, info){
   const primary=(info&&info.p&&info.p[0])||'quads';
-  let angleLabel='3/4 pohled ze šikma · dolní partie';
-  let tiltClass='pose-squat';
-  if(id==='pushup'||id==='plank'||primary==='chest'||primary==='triceps'){
-    angleLabel='3/4 pohled ze šikma · hrudník / trup';
-    tiltClass='pose-chest';
+  const pSet=new Set(info?.p||[]);
+  const sSet=new Set(info?.s||[]);
+  const oSet=new Set(info?.o||[]);
+  const fillZone=k=>pSet.has(k)?'#dc2626':sSet.has(k)?'#f59e0b':oSet.has(k)?'#bbf7d0':'rgba(148,163,184,.45)';
+  const opZone=k=>pSet.has(k)?'.96':sSet.has(k)?'.88':oSet.has(k)?'.62':'.42';
+
+  let mode='squat', caption='Provedení · dřep / nohy (3/4)';
+  if(id==='bench'||primary==='chest'){
+    mode='bench'; caption='Provedení · tlak na lavici / hrudník';
+  }else if(id==='pushup'||id==='plank'||primary==='triceps'){
+    mode='floor'; caption='Provedení · opora / horní polovina';
   }else if(id==='pull'||id==='row'||primary==='lats'||primary==='biceps'){
-    angleLabel='3/4 pohled ze šikma · záda / tah';
-    tiltClass='pose-back';
+    mode='row'; caption='Provedení · tah / záda a paže';
   }else if(id==='ohp'||primary==='shoulders'){
-    angleLabel='3/4 pohled ze šikma · ramena / tlak';
-    tiltClass='pose-ohp';
+    mode='ohp'; caption='Provedení · tlak nad hlavu / ramena';
   }
 
-  const pList=info?.p||[];
-  const sList=info?.s||[];
-  const oList=info?.o||[];
-  const zoneColor=k=>pList.includes(k)?'#dc2626':sList.includes(k)?'#f59e0b':oList.includes(k)?'#bbf7d0':'rgba(148,163,184,.42)';
-  const zoneOp=k=>pList.includes(k)?'.96':sList.includes(k)?'.88':oList.includes(k)?'.65':'.45';
-
-  const torsoTransform = tiltClass==='pose-chest'
-    ? 'translate(88 48) rotate(36) scale(.92)'
-    : tiltClass==='pose-back'
-      ? 'translate(78 24) rotate(12) scale(.96)'
-      : tiltClass==='pose-ohp'
-        ? 'translate(76 20) rotate(-4) scale(.96)'
-        : 'translate(76 24) rotate(16) scale(.95)';
+  let scene='';
+  if(mode==='bench'){
+    scene=`
+      <ellipse cx="96" cy="110" rx="64" ry="7" fill="currentColor" opacity=".14"/>
+      <rect x="34" y="84" width="96" height="9" rx="4.5" fill="rgba(203,213,225,.25)" stroke="#cbd5e1" stroke-width="1.2"/>
+      <rect x="44" y="93" width="6" height="17" fill="rgba(148,163,184,.35)"/>
+      <rect x="116" y="93" width="6" height="17" fill="rgba(148,163,184,.35)"/>
+      <!-- Svalnatý trup na lavici -->
+      <path d="M52 74 C60 66 86 66 106 72 L106 84 L52 84 Z" fill="rgba(156,163,175,.42)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <path d="M68 68 C78 66 88 67 96 70 L94 78 L68 78 Z" fill="${fillZone('chest')}" fill-opacity="${opZone('chest')}" stroke="#f8fafc" stroke-width="1"/>
+      <circle cx="44" cy="75" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <!-- Nohy -->
+      <path d="M106 74 L128 84 L124 108 L115 108 L119 88 L104 82 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#e2e8f0" stroke-width="1.2"/>
+      <!-- Paže drží osu -->
+      <path d="M84 72 L94 52 L88 46" fill="none" stroke="${fillZone('triceps')}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Činková osa -->
+      <line x1="56" y1="45" x2="122" y2="45" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="62" y="34" width="7" height="22" rx="2" fill="var(--ac)"/>
+      <rect x="109" y="34" width="7" height="22" rx="2" fill="var(--ac)"/>
+    `;
+  }else if(mode==='floor'){
+    scene=`
+      <ellipse cx="92" cy="108" rx="68" ry="7" fill="currentColor" opacity=".14"/>
+      <line x1="20" y1="108" x2="164" y2="108" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/>
+      <circle cx="38" cy="70" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <!-- Svalnatý trup v opoře -->
+      <path d="M46 73 L96 62 L98 74 L48 84 Z" fill="rgba(156,163,175,.45)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <path d="M52 72 L74 67 L75 77 L53 82 Z" fill="${fillZone('chest')}" fill-opacity="${opZone('chest')}" stroke="#f8fafc" stroke-width="1"/>
+      <path d="M75 67 L95 63 L97 73 L76 77 Z" fill="${fillZone('abs')}" fill-opacity="${opZone('abs')}" stroke="#f8fafc" stroke-width="1"/>
+      <!-- Paže -->
+      <path d="M52 78 L46 107" stroke="${fillZone('triceps')}" stroke-width="7" stroke-linecap="round"/>
+      <!-- Nohy -->
+      <path d="M96 64 L138 107 L129 108 L92 73 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#e2e8f0" stroke-width="1.2"/>
+    `;
+  }else if(mode==='row'){
+    scene=`
+      <ellipse cx="92" cy="110" rx="56" ry="7" fill="currentColor" opacity=".14"/>
+      <line x1="26" y1="110" x2="158" y2="110" stroke="currentColor" stroke-opacity=".22" stroke-width="1.3"/>
+      <!-- Svalnatý předkloněný trup -->
+      <path d="M62 52 C74 46 92 50 104 60 L96 76 C82 70 68 66 58 62 Z" fill="rgba(156,163,175,.46)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <path d="M68 51 C80 48 92 52 100 61 L93 72 C82 67 72 63 64 59 Z" fill="${fillZone('lats')}" fill-opacity="${opZone('lats')}" stroke="#f8fafc" stroke-width="1"/>
+      <circle cx="54" cy="49" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <!-- Nohy -->
+      <path d="M96 72 L86 109 L95 109 L105 76 Z" fill="${fillZone('hams')}" fill-opacity="${opZone('hams')}" stroke="#e2e8f0" stroke-width="1.2"/>
+      <path d="M104 74 L118 109 L126 109 L112 75 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#e2e8f0" stroke-width="1.2"/>
+      <!-- Ruka + osa -->
+      <path d="M66 58 L64 82" stroke="${fillZone('biceps')}" stroke-width="6.5" stroke-linecap="round"/>
+      <line x1="42" y1="84" x2="88" y2="84" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="46" cy="84" r="9" fill="none" stroke="var(--ac)" stroke-width="3"/>
+    `;
+  }else if(mode==='ohp'){
+    scene=`
+      <ellipse cx="92" cy="110" rx="46" ry="7" fill="currentColor" opacity=".14"/>
+      <line x1="36" y1="110" x2="148" y2="110" stroke="currentColor" stroke-opacity=".22" stroke-width="1.3"/>
+      <!-- Svalnatý stojící trup -->
+      <path d="M76 48 C86 46 98 46 108 48 L105 76 L79 76 Z" fill="rgba(156,163,175,.45)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <circle cx="92" cy="36" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <!-- Ramena + paže vzhůru -->
+      <path d="M77 50 L68 28" stroke="${fillZone('shoulders')}" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M107 50 L116 28" stroke="${fillZone('shoulders')}" stroke-width="7.5" stroke-linecap="round"/>
+      <!-- Nohy -->
+      <path d="M80 76 L76 109 L85 109 L89 76 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#e2e8f0" stroke-width="1.2"/>
+      <path d="M95 76 L99 109 L108 109 L104 76 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#e2e8f0" stroke-width="1.2"/>
+      <!-- Osa nad hlavou -->
+      <line x1="46" y1="24" x2="138" y2="24" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="52" y="13" width="7" height="22" rx="2" fill="var(--ac)"/>
+      <rect x="125" y="13" width="7" height="22" rx="2" fill="var(--ac)"/>
+    `;
+  }else{
+    scene=`
+      <ellipse cx="92" cy="110" rx="52" ry="7" fill="currentColor" opacity=".14"/>
+      <line x1="28" y1="110" x2="156" y2="110" stroke="currentColor" stroke-opacity=".22" stroke-width="1.3"/>
+      <!-- Svalnatý dřep ze šikma -->
+      <path d="M84 44 C94 42 104 44 112 50 L98 72 L78 68 Z" fill="rgba(156,163,175,.45)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <circle cx="104" cy="34" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <!-- Hýždě + přední stehna + lýtka -->
+      <path d="M78 66 C86 64 96 66 100 74 L84 82 L72 76 Z" fill="${fillZone('glutes')}" fill-opacity="${opZone('glutes')}" stroke="#f8fafc" stroke-width="1"/>
+      <path d="M82 76 L64 88 L72 109 L81 109 L76 91 L92 82 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#f8fafc" stroke-width="1"/>
+      <path d="M94 76 L112 88 L106 109 L115 109 L121 89 L102 74 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#f8fafc" stroke-width="1"/>
+      <!-- Osa na trapézech -->
+      <line x1="58" y1="45" x2="128" y2="45" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="62" y="34" width="7" height="22" rx="2" fill="var(--ac)"/>
+      <rect x="117" y="34" width="7" height="22" rx="2" fill="var(--ac)"/>
+    `;
+  }
 
   return `<div class="angled-card">
-    <svg class="angled-svg" viewBox="0 0 180 120" aria-hidden="true">
-      <ellipse cx="92" cy="111" rx="52" ry="6.5" fill="currentColor" opacity=".14"/>
-      <line x1="20" y1="111" x2="164" y2="111" stroke="currentColor" stroke-opacity=".2" stroke-width="1.2"/>
-      <g transform="${torsoTransform}">
-        <!-- Svalnatá postava z pohledu ze šikma (3/4) -->
-        <path d="M16 4 C11 4 8.5 7.5 8.5 12.5 C8.5 16.5 11.5 19.2 12.8 20.8 L19.2 20.8 C20.5 19.2 23.5 16.5 23.5 12.5 C23.5 7.5 21 4 16 4 Z" fill="rgba(156,163,175,.48)" stroke="#e2e8f0" stroke-width="1.2"/>
-        <!-- Trapézy & ramena -->
-        <path d="M12.5 20.5 L19.5 20.5 L29 28.5 L3 28.5 Z" fill="${zoneColor('traps')}" fill-opacity="${zoneOp('traps')}" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M6 25.5 C-1 28.5 -3 35.5 -4.5 44 L4.5 45.5 C6.5 38 9.5 31.5 13 27.5 Z" fill="${zoneColor('shoulders')}" fill-opacity="${zoneOp('shoulders')}" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M26 25.5 C33 28.5 35 35.5 36.5 44 L27.5 45.5 C25.5 38 22.5 31.5 19 27.5 Z" fill="${zoneColor('shoulders')}" fill-opacity="${zoneOp('shoulders')}" stroke="#e2e8f0" stroke-width="1"/>
-        <!-- Hrudník & záda -->
-        <path d="M8.5 28.5 C13 27 19 27 23.5 28.5 L25 40.5 C19 42.5 13 42.5 7 40.5 Z" fill="${zoneColor('chest')}" fill-opacity="${zoneOp('chest')}" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M7.5 29.5 L24.5 29.5 L23 48.5 L9 48.5 Z" fill="${zoneColor('lats')}" fill-opacity="${zoneOp('lats')}" stroke="#e2e8f0" stroke-width=".9" opacity="${pList.includes('lats')||sList.includes('lats')?'.85':'.28'}"/>
-        <!-- Břicho -->
-        <path d="M10.5 41.5 L21.5 41.5 L20.2 66.5 L11.8 66.5 Z" fill="${zoneColor('abs')}" fill-opacity="${zoneOp('abs')}" stroke="#e2e8f0" stroke-width="1"/>
-        <!-- Paže (biceps, triceps, předloktí) -->
-        <path d="M-4.2 44.5 L4.2 45.5 L2.5 59.5 L-6.2 58.5 Z" fill="${zoneColor('biceps')}" fill-opacity="${zoneOp('biceps')}" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M-6.2 58.5 L2.5 59.5 L0.5 73.5 L-8.5 72.5 Z" fill="${zoneColor('forearms')}" fill-opacity="${zoneOp('forearms')}" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M27.8 45.5 L36.2 44.5 L38.2 58.5 L29.5 59.5 Z" fill="${zoneColor('triceps')}" fill-opacity="${zoneOp('triceps')}" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M29.5 59.5 L38.2 58.5 L40.5 72.5 L31.5 73.5 Z" fill="${zoneColor('forearms')}" fill-opacity="${zoneOp('forearms')}" stroke="#e2e8f0" stroke-width="1"/>
-        <!-- Hýždě -->
-        <path d="M8.2 66.5 C13.5 65.5 18.5 65.5 23.8 66.5 L24.8 78.5 C19 80.5 13 80.5 7.2 78.5 Z" fill="${zoneColor('glutes')}" fill-opacity="${zoneOp('glutes')}" stroke="#e2e8f0" stroke-width="1"/>
-        <!-- Stehna & lýtka -->
-        <path d="M7.5 78.5 L15.2 78.5 L13.8 103.5 L5.2 103.5 Z" fill="${zoneColor('quads')}" fill-opacity="${zoneOp('quads')}" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M16.8 78.5 L24.5 78.5 L26.8 103.5 L18.2 103.5 Z" fill="${zoneColor('hams')}" fill-opacity="${zoneOp('hams')}" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M5.2 103.5 L13.8 103.5 L12.5 121 L4 121 Z" fill="${zoneColor('calves')}" fill-opacity="${zoneOp('calves')}" stroke="#e2e8f0" stroke-width="1"/>
-        <path d="M18.2 103.5 L26.8 103.5 L28 121 L19.5 121 Z" fill="${zoneColor('calves')}" fill-opacity="${zoneOp('calves')}" stroke="#e2e8f0" stroke-width="1"/>
-      </g>
-    </svg>
-    <div class="angled-cap"><span>${angleLabel}</span><span>Statický obraz</span></div>
+    <svg class="angled-svg" viewBox="0 0 184 118" aria-hidden="true">${scene}</svg>
+    <div class="angled-cap"><span>${caption}</span><span>Statický náhled</span></div>
   </div>`;
 }
 
 function chime(t){if(t==='work'){beep(1000,.15);setTimeout(()=>beep(1500,.4),190)}else if(t==='rest'){beep(520,.6)}else if(t==='end'){[800,1000,1300,1700].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*230))}else beep(800,.3)}
 function preview(){const r=D.r[PV];return `<div class="row"><button class="s" data-q="pb" aria-label="Zpět">${I('back')}</button><h2 style="flex:1;text-align:center;margin:0">${r.name}</h2><button class="s" data-q="fv" data-i="${PV}" aria-label="Oblíbené">${I(r.fav?'starf':'star')}</button></div><div class="mu" style="margin:12px 0"><b>${r.tabata?'Tabata':'Seznam'}</b> · ${I('clock')} ${est(r)} min · ${I('work')} ${r.ex.length}</div>
-${r.ex.map(x=>{x=norm(x);const e=ex(x.id);return `<div class="c"><b style="font-size:19px">${e.n}</b><div style="font-size:17px;margin:4px 0">${x.sets} × ${x.mode==='time'?x.work+' s':x.reps+' '+I('rep')+(x.kg?' · '+x.kg+' kg':'')}</div><div class="mu">${I('rest')} ${x.rest} s · ${I('rest')}${I('next')} ${x.rest2} s</div><div class="mf2">${body(e.p,e.s,0,e.o||[])}</div></div>`}).join('')}
+${r.ex.map(x=>{x=norm(x);const e=ex(x.id);return `<div class="c"><b style="font-size:19px">${e.n}</b><div style="font-size:17px;margin:4px 0">${x.sets} × ${x.mode==='time'?x.work+' s':x.reps+' '+I('rep')+(x.kg?' · '+x.kg+' kg':'')}</div><div class="mu">${I('rest')} ${x.rest} s · ${I('rest')}${I('next')} ${x.rest2} s</div>${staticAngleArt(e.id,e)}<div class="mf2">${body(e.p,e.s,0,e.o||[])}</div></div>`}).join('')}
 <button data-q="st" data-i="${PV}" class="pb2" aria-label="Start">${I('play')} Start</button><button class="s pb2" data-q="er" data-i="${PV}" aria-label="Upravit">${I('edit')} Upravit</button>`}
 $('app').addEventListener('click',e=>{const t=e.target.closest('[data-q],[data-a]');if(!t||!t.dataset.q)return;const q=t.dataset.q;
   if(q==='pv'){PV=+t.dataset.i;view()}else if(q==='pb'){PV=null;view()}else if(q==='st'||q==='er'||q==='nr')PV=null},true);

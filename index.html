@@ -195,8 +195,15 @@ label .ic{width:18px;height:18px;display:inline-block;margin:0 4px 2px 0;vertica
 .fl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 
 .bd{width:100%;max-width:176px;display:block;margin:6px auto;overflow:visible}
+.bd{
+  filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));
+  isolation:isolate;
+}
+.bd [data-muscle-zone]{transition:fill .18s ease,opacity .18s ease}
 .mf{width:102px;flex-shrink:0}.mf .bd,.mf2 .bd{max-width:none;margin:0}
 .mf2{width:174px;margin:8px auto}
+.mf2{position:relative;padding:8px 10px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 30px rgba(0,0,0,.18)}
+.mf2::before{content:"PŘEDNÍ / ZADNÍ";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);font-size:8px;font-weight:800;letter-spacing:1.4px;color:var(--mu);white-space:nowrap}
 
 .multi-pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .mp-btn{
@@ -380,51 +387,52 @@ const bodyRank=x=>{
 /* Souvislé, bezmezerové anatomické plochy pokrývající celou siluetu postavy */
 const MUSCLE_ZONES = {
   traps: [
-    'M38 24 L62 24 L74 36 L26 36 Z'
+    'M36 26 C41 24 46 25 50 29 C54 25 59 24 64 26 L70 35 C62 33 56 35 50 39 C44 35 38 33 30 35 Z'
   ],
   shoulders: [
-    'M12 33 L36 33 L36 53 L12 53 Z',
-    'M64 33 L88 33 L88 53 L64 53 Z'
+    'M29 34 C22 34 16 38 13 44 C11 49 13 56 18 59 C23 58 27 54 31 49 C34 44 34 38 29 34 Z',
+    'M71 34 C78 34 84 38 87 44 C89 49 87 56 82 59 C77 58 73 54 69 49 C66 44 66 38 71 34 Z'
   ],
   chest: [
-    'M34 33 L50 33 L50 51 L34 51 Z',
-    'M50 33 L66 33 L66 51 L50 51 Z'
+    'M31 35 C37 31 44 31 49 34 C50 39 50 46 48 51 C43 54 36 52 31 48 C29 44 29 39 31 35 Z',
+    'M69 35 C63 31 56 31 51 34 C50 39 50 46 52 51 C57 54 64 52 69 48 C71 44 71 39 69 35 Z'
   ],
   biceps: [
-    'M12 49 L30 49 L30 69 L12 69 Z',
-    'M70 49 L88 49 L88 69 L70 69 Z'
+    'M18 57 C22 54 27 55 30 60 C32 65 31 72 28 78 C24 81 20 77 17 73 C15 68 15 62 18 57 Z',
+    'M82 57 C78 54 73 55 70 60 C68 65 69 72 72 78 C76 81 80 77 83 73 C85 68 85 62 82 57 Z'
   ],
   triceps: [
-    'M12 49 L30 49 L30 69 L12 69 Z',
-    'M70 49 L88 49 L88 69 L70 69 Z'
+    'M19 56 C23 53 28 55 31 60 C33 66 32 74 29 79 C24 81 20 77 17 72 C15 67 16 61 19 56 Z',
+    'M81 56 C77 53 72 55 69 60 C67 66 68 74 71 79 C76 81 80 77 83 72 C85 67 84 61 81 56 Z'
   ],
   forearms: [
-    'M6 66 L24 66 L24 94 L6 94 Z',
-    'M76 66 L94 66 L94 94 L76 94 Z'
+    'M16 76 C20 73 25 75 27 80 C29 86 27 94 24 99 C20 101 16 97 14 92 C12 86 13 80 16 76 Z',
+    'M84 76 C80 73 75 75 73 80 C71 86 73 94 76 99 C80 101 84 97 86 92 C88 86 87 80 84 76 Z'
   ],
   abs: [
-    'M34 49 L66 49 L66 86 L34 86 Z'
+    'M38 51 C43 49 47 50 50 52 C53 50 57 49 62 51 C64 59 64 68 62 77 C57 81 53 83 50 85 C47 83 43 81 38 77 C36 68 36 59 38 51 Z'
   ],
   lats: [
-    'M33 34 L67 34 L67 63 L33 63 Z'
+    'M31 34 C37 31 43 32 48 36 C49 46 47 55 43 63 C39 67 34 65 31 61 C28 52 28 42 31 34 Z',
+    'M69 34 C63 31 57 32 52 36 C51 46 53 55 57 63 C61 67 66 65 69 61 C72 52 72 42 69 34 Z'
   ],
   lower: [
-    'M34 61 L66 61 L66 81 L34 81 Z'
+    'M38 72 C43 69 47 70 50 72 C53 70 57 69 62 72 C65 78 64 86 61 92 C57 95 53 97 50 98 C47 97 43 95 39 92 C36 86 35 78 38 72 Z'
   ],
   glutes: [
-    'M33 78 L67 78 L67 101 L33 101 Z'
+    'M34 91 C39 86 45 88 50 91 C55 88 61 86 66 91 C69 97 66 108 61 113 C56 115 53 112 50 109 C47 112 44 115 39 113 C34 108 31 97 34 91 Z'
   ],
   quads: [
-    'M32 82 L50 82 L50 143 L32 143 Z',
-    'M50 82 L68 82 L68 143 L50 143 Z'
+    'M34 103 C39 97 46 98 49 102 C51 115 50 132 48 146 C44 151 38 148 36 142 C33 129 32 114 34 103 Z',
+    'M66 103 C61 97 54 98 51 102 C49 115 50 132 52 146 C56 151 62 148 64 142 C67 129 68 114 66 103 Z'
   ],
   hams: [
-    'M33 96 L50 96 L50 143 L33 143 Z',
-    'M50 96 L67 96 L67 143 L50 143 Z'
+    'M34 101 C39 96 46 98 49 103 C51 116 50 134 48 146 C43 149 38 145 36 139 C33 126 32 112 34 101 Z',
+    'M66 101 C61 96 54 98 51 103 C49 116 50 134 52 146 C57 149 62 145 64 139 C67 126 68 112 66 101 Z'
   ],
   calves: [
-    'M25 140 L49 140 L49 180 L25 180 Z',
-    'M51 140 L75 140 L75 180 L51 180 Z'
+    'M33 145 C38 141 45 144 48 149 C50 157 48 169 45 174 C41 177 36 173 34 168 C31 160 31 151 33 145 Z',
+    'M67 145 C62 141 55 144 52 149 C50 157 52 169 55 174 C59 177 64 173 66 168 C69 160 69 151 67 145 Z'
   ]
 };
 
@@ -469,8 +477,8 @@ function body(p, s, m, o = []) {
   const cSec = D.cfg?.muscleSec || '#38bdf8';
   const cOth = D.cfg?.muscleOth || '#94a3b8';
 
-  const outline = 'rgba(226,232,240,.55)';
-  const baseFill = '#3b4252';
+  const outline = 'rgba(226,232,240,.68)';
+  const baseFill = '#343b4d';
   const seam = 'rgba(15,23,42,.52)';
   const frontOffset = 6;
   const backOffset = 118;
@@ -491,12 +499,12 @@ function body(p, s, m, o = []) {
   const renderZones = (off, list) => allKeys
     .filter(k => list.includes(k))
     .map(k => {
-      let col = baseFill, op = '1';
-      if (effP.includes(k)) { col = cPri; op = '1'; }
-      else if (effS.includes(k)) { col = cSec; op = '.92'; }
+      let col = baseFill, op = '1', filter = 'none';
+      if (effP.includes(k)) { col = cPri; op = '1'; filter = `url(#muscleGlow${u})`; }
+      else if (effS.includes(k)) { col = cSec; op = '.92'; filter = `url(#muscleSoftGlow${u})`; }
       else if (effO.includes(k)) { col = cOth; op = '.78'; }
       return MUSCLE_ZONES[k]
-        .map(d => `<path d="${d}" transform="translate(${off+50} 0) scale(${sx} 1) translate(${-50} 0)" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="2.2"/>`)
+        .map(d => `<path data-muscle-zone="${k}" d="${d}" transform="translate(${off+50} 0) scale(${sx} 1) translate(${-50} 0)" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="2.2" filter="${filter}"/>`)
         .join('');
     }).join('');
 
@@ -524,6 +532,12 @@ function body(p, s, m, o = []) {
         <stop offset="50%" stop-color="#ffffff" stop-opacity=".18"/>
         <stop offset="100%" stop-color="#000000" stop-opacity=".55"/>
       </linearGradient>
+      <filter id="muscleGlow${u}" x="-35%" y="-35%" width="170%" height="170%">
+        <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="${cPri}" flood-opacity=".82"/>
+      </filter>
+      <filter id="muscleSoftGlow${u}" x="-35%" y="-35%" width="170%" height="170%">
+        <feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="${cSec}" flood-opacity=".55"/>
+      </filter>
     </defs>
     <g fill="${baseFill}" stroke="none">${figurePath(frontOffset)}${figurePath(backOffset)}</g>
     <g clip-path="url(#cpf${u})">${renderZones(frontOffset, front)}${shadingOverlay(frontOffset)}</g>

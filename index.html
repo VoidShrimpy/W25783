@@ -17,7 +17,7 @@
   --line:rgba(255,255,255,.08);
   --soft:rgba(255,255,255,.045);
   --g:linear-gradient(135deg,#3b82f6,#1d4ed8);
-  --m-pri:#f8fafc;
+  --m-pri:#ffffff;
   --m-sec:#38bdf8;
   --m-oth:#94a3b8;
   --r-lg:22px;
@@ -194,9 +194,9 @@ label .ic{width:18px;height:18px;display:inline-block;margin:0 4px 2px 0;vertica
 }
 .fl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 
-.bd{width:100%;max-width:210px;display:block;margin:6px auto;overflow:visible}
-.mf{width:118px;flex-shrink:0}.mf .bd,.mf2 .bd{max-width:none;margin:0}
-.mf2{width:188px;margin:8px auto}
+.bd{width:100%;max-width:168px;display:block;margin:6px auto;overflow:visible}
+.mf{width:96px;flex-shrink:0}.mf .bd,.mf2 .bd{max-width:none;margin:0}
+.mf2{width:166px;margin:8px auto}
 
 .multi-pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .mp-btn{
@@ -378,62 +378,64 @@ const bodyRank=x=>{
 };
 
 const MUSCLE_ZONES = {
-  traps: ['M43.8 24.4 L56.2 24.4 L66.5 34.4 L33.5 34.4 Z'],
+  traps: [
+    'M43.2 26.2 C46.5 27.6 53.5 27.6 56.8 26.2 L65.0 33.0 C58.0 34.4 42.0 34.4 35.0 33.0 Z'
+  ],
   shoulders: [
-    'M23.5 32.5 Q16.5 36.2 14.0 46.8 L23.5 49.4 Q28.0 40.5 35.8 34.8 Z',
-    'M76.5 32.5 Q83.5 36.2 86.0 46.8 L76.5 49.4 Q72.0 40.5 64.2 34.8 Z'
+    'M25.5 32.8 C19.5 35.0 16.2 40.2 15.0 47.4 L23.4 49.0 C25.2 42.8 29.5 37.8 35.4 34.6 Z',
+    'M74.5 32.8 C80.5 35.0 83.8 40.2 85.0 47.4 L76.6 49.0 C74.8 42.8 70.5 37.8 64.6 34.6 Z'
   ],
   chest: [
-    'M35.2 34.2 Q43.2 32.0 49.6 35.2 L49.6 47.6 Q42.4 49.8 34.8 46.0 Z',
-    'M64.8 34.2 Q56.8 32.0 50.4 35.2 L50.4 47.6 Q57.6 49.8 65.2 46.0 Z'
+    'M35.4 34.6 C41.5 33.2 46.8 34.4 49.6 36.6 L49.6 47.2 C44.0 48.8 38.2 47.6 34.8 44.8 Z',
+    'M64.6 34.6 C58.5 33.2 53.2 34.4 50.4 36.6 L50.4 47.2 C56.0 48.8 61.8 47.6 65.2 44.8 Z'
   ],
   biceps: [
-    'M22.2 49.0 Q16.4 52.8 14.2 62.6 L21.8 65.0 Q25.8 57.2 27.4 49.6 Z',
-    'M77.8 49.0 Q83.6 52.8 85.8 62.6 L78.2 65.0 Q74.2 57.2 72.6 49.6 Z'
+    'M23.4 49.2 C19.0 52.2 16.4 57.2 15.0 63.4 L21.8 65.0 C23.8 59.8 26.0 55.2 27.4 50.2 Z',
+    'M76.6 49.2 C81.0 52.2 83.6 57.2 85.0 63.4 L78.2 65.0 C76.2 59.8 74.0 55.2 72.6 50.2 Z'
   ],
   triceps: [
-    'M22.8 49.2 Q17.0 53.5 14.8 63.2 L22.0 65.4 Q26.0 57.5 27.6 49.8 Z',
-    'M77.2 49.2 Q83.0 53.5 85.2 63.2 L78.0 65.4 Q74.0 57.5 72.4 49.8 Z'
+    'M23.8 49.4 C19.6 52.6 17.0 57.6 15.6 63.8 L22.2 65.2 C24.2 60.0 26.4 55.4 27.8 50.4 Z',
+    'M76.2 49.4 C80.4 52.6 83.0 57.6 84.4 63.8 L77.8 65.2 C75.8 60.0 73.6 55.4 72.2 50.4 Z'
   ],
   forearms: [
-    'M14.0 63.2 Q10.4 74.6 8.2 88.2 L16.5 88.6 Q19.5 76.0 21.8 65.4 Z',
-    'M86.0 63.2 Q89.6 74.6 91.8 88.2 L83.5 88.6 Q80.5 76.0 78.2 65.4 Z'
+    'M15.0 63.8 C12.4 71.8 10.6 79.8 9.6 87.8 L16.2 88.4 C17.8 80.6 19.8 72.8 21.8 65.4 Z',
+    'M85.0 63.8 C87.6 71.8 89.4 79.8 90.4 87.8 L83.8 88.4 C82.2 80.6 80.2 72.8 78.2 65.4 Z'
   ],
   abs: [
-    'M43.4 48.2 L49.6 48.2 L49.6 55.6 L43.8 55.6 Z',
-    'M50.4 48.2 L56.6 48.2 L56.2 55.6 L50.4 55.6 Z',
-    'M43.8 56.6 L49.6 56.6 L49.6 64.0 L44.2 64.0 Z',
-    'M50.4 56.6 L56.2 56.6 L55.8 64.0 L50.4 64.0 Z',
-    'M44.2 65.0 L49.6 65.0 L49.6 72.6 L44.6 72.6 Z',
-    'M50.4 65.0 L55.8 65.0 L55.4 72.6 L50.4 72.6 Z',
-    'M44.6 73.6 L49.6 73.6 L49.6 81.2 L45.2 81.2 Z',
-    'M50.4 73.6 L55.4 73.6 L54.8 81.2 L50.4 81.2 Z',
-    'M35.2 46.8 L43.4 48.2 L45.2 81.2 L36.6 86.0 Z',
-    'M64.8 46.8 L56.6 48.2 L54.8 81.2 L63.4 86.0 Z'
+    'M44.2 48.4 L49.6 48.4 L49.6 54.6 L44.5 54.6 Z',
+    'M50.4 48.4 L55.8 48.4 L55.5 54.6 L50.4 54.6 Z',
+    'M44.5 55.4 L49.6 55.4 L49.6 61.8 L44.8 61.8 Z',
+    'M50.4 55.4 L55.5 55.4 L55.2 61.8 L50.4 61.8 Z',
+    'M44.8 62.6 L49.6 62.6 L49.6 69.2 L45.1 69.2 Z',
+    'M50.4 62.6 L55.2 62.6 L54.9 69.2 L50.4 69.2 Z',
+    'M45.1 70.0 L49.6 70.0 L49.6 77.6 L45.5 77.6 Z',
+    'M50.4 70.0 L54.9 70.0 L54.5 77.6 L50.4 77.6 Z',
+    'M35.2 46.8 L44.0 48.4 L45.5 78.6 L37.2 83.6 Z',
+    'M64.8 46.8 L56.0 48.4 L54.5 78.6 L62.8 83.6 Z'
   ],
   lats: [
-    'M34.5 35.0 L49.6 35.0 L49.6 60.5 L36.2 60.5 Z',
-    'M65.5 35.0 L50.4 35.0 L50.4 60.5 L63.8 60.5 Z'
+    'M35.0 35.0 L49.6 35.0 L49.6 59.6 L36.6 59.6 Z',
+    'M65.0 35.0 L50.4 35.0 L50.4 59.6 L63.4 59.6 Z'
   ],
   lower: [
-    'M36.2 61.2 L49.6 61.2 L49.6 76.8 L37.2 76.8 Z',
-    'M63.8 61.2 L50.4 61.2 L50.4 76.8 L62.8 76.8 Z'
+    'M36.6 60.4 L49.6 60.4 L49.6 75.6 L37.6 75.6 Z',
+    'M63.4 60.4 L50.4 60.4 L50.4 75.6 L62.4 75.6 Z'
   ],
   glutes: [
-    'M36.6 77.4 Q43.2 76.0 49.6 79.4 L49.6 96.4 Q41.8 99.0 35.4 95.0 Z',
-    'M63.4 77.4 Q56.8 76.0 50.4 79.4 L50.4 96.4 Q58.2 99.0 64.6 95.0 Z'
+    'M37.2 76.2 C42.4 75.2 46.8 76.6 49.6 79.0 L49.6 94.8 C43.2 97.2 38.0 95.6 35.8 92.6 Z',
+    'M62.8 76.2 C57.6 75.2 53.2 76.6 50.4 79.0 L50.4 94.8 C56.8 97.2 62.0 95.6 64.2 92.6 Z'
   ],
   quads: [
-    'M34.8 82.0 L45.2 81.2 L49.6 81.2 L49.6 97.6 L48.2 139.2 Q41.0 142.2 33.6 138.0 Z',
-    'M65.2 82.0 L54.8 81.2 L50.4 81.2 L50.4 97.6 L51.8 139.2 Q59.0 142.2 66.4 138.0 Z'
+    'M35.4 81.2 L44.8 79.2 L49.6 79.2 L48.4 137.4 C42.4 139.8 37.2 138.6 34.2 135.4 Z',
+    'M64.6 81.2 L55.2 79.2 L50.4 79.2 L51.6 137.4 C57.6 139.8 62.8 138.6 65.8 135.4 Z'
   ],
   hams: [
-    'M35.4 96.4 Q42.4 95.0 49.6 98.0 L48.2 139.2 Q41.0 142.2 33.6 138.0 Z',
-    'M64.6 96.4 Q57.6 95.0 50.4 98.0 L51.8 139.2 Q59.0 142.2 66.4 138.0 Z'
+    'M35.8 94.6 C41.6 93.8 46.2 95.2 49.6 97.6 L48.4 137.4 C42.4 139.8 37.2 138.6 34.2 135.4 Z',
+    'M64.2 94.6 C58.4 93.8 53.8 95.2 50.4 97.6 L51.6 137.4 C57.6 139.8 62.8 138.6 65.8 135.4 Z'
   ],
   calves: [
-    'M33.6 139.2 Q41.0 138.2 48.2 141.2 L46.8 175.8 L32.2 175.8 Z',
-    'M66.4 139.2 Q59.0 138.2 51.8 141.2 L53.2 175.8 L67.8 175.8 Z'
+    'M34.2 136.8 C39.4 137.2 44.4 138.4 48.2 140.4 L46.8 173.4 L33.2 173.4 Z',
+    'M65.8 136.8 C60.6 137.2 55.6 138.4 51.8 140.4 L53.2 173.4 L66.8 173.4 Z'
   ]
 };
 
@@ -474,59 +476,62 @@ function body(p, s, m, o = []) {
   const effS = [...new Set([...s.filter(k=>!effP.includes(k)), ...(cfgB.boostS||[]).filter(k=>!effP.includes(k))])];
   const effO = [...new Set([...o.filter(k=>!effP.includes(k)&&!effS.includes(k)), ...(cfgB.boostO||[]).filter(k=>!effP.includes(k)&&!effS.includes(k))])];
 
-  const cPri = D.cfg?.musclePri || '#f8fafc';
+  const cPri = D.cfg?.musclePri || '#ffffff';
   const cSec = D.cfg?.muscleSec || '#38bdf8';
   const cOth = D.cfg?.muscleOth || '#94a3b8';
 
-  const outline = m ? 'rgba(226,232,240,.65)' : 'rgba(203,213,225,.52)';
-  const baseFill = 'rgba(71,85,105,.52)';
-  const seamStroke = 'rgba(15,23,42,.55)';
+  const outline = 'rgba(203,213,225,.42)';
+  const baseFill = '#3b4252';
+  const crease = '#1e2430';
+  const highlight = 'rgba(255,255,255,.16)';
   const frontOffset = 6;
-  const backOffset = 122;
+  const backOffset = 118;
   const sx = cfgB.scaleX || 1;
 
-  const front = ['traps','shoulders','chest','biceps','triceps','forearms','abs','quads','calves'];
+  const front = ['traps','shoulders','chest','biceps','forearms','abs','quads','calves'];
   const back  = ['traps','shoulders','triceps','forearms','lats','lower','glutes','hams','calves'];
   const allKeys = Object.keys(MUSCLE_ZONES);
 
   const figurePath = off => `
-    <path d="M ${off+50} 5 C ${off+44.5} 5 ${off+41.8} 9.2 ${off+41.8} 15 C ${off+41.8} 19.6 ${off+45.0} 22.8 ${off+46.2} 24.8 L ${off+53.8} 24.8 C ${off+55.0} 22.8 ${off+58.2} 19.6 ${off+58.2} 15 C ${off+58.2} 9.2 ${off+55.5} 5 ${off+50} 5 Z"/>
-    <path d="M ${off+45.8} 24.5 L ${off+45.2} 30.2 L ${off+54.8} 30.2 L ${off+54.2} 24.5 Z"/>
-    <path d="M ${off+45.2} 30 C ${off+36.4} 32 ${off+29.0} 32.6 ${off+22.8} 34.8 C ${off+16.8} 37.2 ${off+14.0} 44.0 ${off+11.6} 57.2 C ${off+9.4} 70.2 ${off+8.2} 80.6 ${off+7.4} 89.0 C ${off+7.2} 91.8 ${off+12.0} 92.6 ${off+15.2} 90.0 C ${off+16.8} 88.2 ${off+18.0} 83.2 ${off+19.4} 75.8 C ${off+21.6} 64.2 ${off+24.2} 54.6 ${off+27.6} 47.4 C ${off+28.8} 58.0 ${off+32.4} 66.0 ${off+36.8} 71.5 C ${off+37.6} 78.8 ${off+36.6} 87.8 ${off+35.6} 95.6 C ${off+43.6} 99.0 ${off+56.4} 99.0 ${off+64.4} 95.6 C ${off+63.4} 87.8 ${off+62.4} 78.8 ${off+63.2} 71.5 C ${off+67.6} 66.0 ${off+71.2} 58.0 ${off+72.4} 47.4 C ${off+75.8} 54.6 ${off+78.4} 64.2 ${off+80.6} 75.8 C ${off+82.0} 83.2 ${off+83.2} 88.2 ${off+84.8} 90.0 C ${off+88.0} 92.6 ${off+92.8} 91.8 ${off+92.6} 89.0 C ${off+91.8} 80.6 ${off+90.6} 70.2 ${off+88.4} 57.2 C ${off+86.0} 44.0 ${off+83.2} 37.2 ${off+77.2} 34.8 C ${off+71.0} 32.6 ${off+63.6} 32 ${off+54.8} 30 Z"/>
-    <path d="M ${off+35.6} 95.0 C ${off+33.2} 108.4 ${off+32.4} 124.0 ${off+34.0} 141.0 C ${off+34.8} 149.4 ${off+33.4} 159.4 ${off+32.6} 169.8 L ${off+27.2} 174.4 C ${off+25.8} 175.6 ${off+27.8} 177.2 ${off+32.2} 177.2 L ${off+45.2} 177.0 C ${off+47.4} 177.0 ${off+48.4} 175.0 ${off+48.6} 171.0 C ${off+49.2} 149.6 ${off+49.6} 125.4 ${off+50} 104.8 C ${off+50.4} 125.4 ${off+50.8} 149.6 ${off+51.4} 171.0 C ${off+51.6} 175.0 ${off+52.6} 177.0 ${off+54.8} 177.0 L ${off+67.8} 177.2 C ${off+72.2} 177.2 ${off+74.2} 175.6 ${off+72.8} 174.4 L ${off+67.4} 169.8 C ${off+66.6} 159.4 ${off+65.2} 149.4 ${off+66.0} 141.0 C ${off+67.6} 124.0 ${off+66.8} 108.4 ${off+64.4} 95.0"/>
+    <path d="M ${off+50} 6.5 C ${off+45.4} 6.5 ${off+42.8} 10.2 ${off+42.8} 15.4 C ${off+42.8} 19.6 ${off+45.6} 22.5 ${off+46.6} 24.5 L ${off+53.4} 24.5 C ${off+54.4} 22.5 ${off+57.2} 19.6 ${off+57.2} 15.4 C ${off+57.2} 10.2 ${off+54.6} 6.5 ${off+50} 6.5 Z"/>
+    <path d="M ${off+46.2} 24.2 L ${off+45.6} 29.8 L ${off+54.4} 29.8 L ${off+53.8} 24.2 Z"/>
+    <path d="M ${off+45.6} 29.5 C ${off+37.2} 31.2 ${off+29.8} 31.8 ${off+23.8} 33.8 C ${off+18.0} 36.2 ${off+15.2} 42.8 ${off+12.8} 56.2 C ${off+10.6} 69.2 ${off+9.4} 79.6 ${off+8.6} 88.2 C ${off+8.4} 91.0 ${off+12.8} 91.8 ${off+15.8} 89.2 C ${off+17.4} 87.4 ${off+18.6} 82.4 ${off+20.0} 75.0 C ${off+22.0} 63.6 ${off+24.6} 54.0 ${off+27.8} 47.0 C ${off+29.2} 57.6 ${off+32.8} 65.6 ${off+37.0} 71.2 C ${off+37.8} 78.4 ${off+36.8} 87.4 ${off+35.8} 95.0 C ${off+43.6} 98.4 ${off+56.4} 98.4 ${off+64.2} 95.0 C ${off+63.2} 87.4 ${off+62.2} 78.4 ${off+63.0} 71.2 C ${off+67.2} 65.6 ${off+70.8} 57.6 ${off+72.2} 47.0 C ${off+75.4} 54.0 ${off+78.0} 63.6 ${off+80.0} 75.0 C ${off+81.4} 82.4 ${off+82.6} 87.4 ${off+84.2} 89.2 C ${off+87.2} 91.8 ${off+91.6} 91.0 ${off+91.4} 88.2 C ${off+90.6} 79.6 ${off+89.4} 69.2 ${off+87.2} 56.2 C ${off+84.8} 42.8 ${off+82.0} 36.2 ${off+76.2} 33.8 C ${off+70.2} 31.8 ${off+62.8} 31.2 ${off+54.4} 29.5 Z"/>
+    <path d="M ${off+35.8} 94.4 C ${off+33.6} 107.8 ${off+32.8} 123.4 ${off+34.4} 140.4 C ${off+35.2} 148.8 ${off+33.8} 158.8 ${off+33.0} 169.2 L ${off+27.8} 173.8 C ${off+26.4} 175.0 ${off+28.4} 176.6 ${off+32.8} 176.6 L ${off+45.2} 176.4 C ${off+47.4} 176.4 ${off+48.4} 174.4 ${off+48.6} 170.4 C ${off+49.2} 149.0 ${off+49.6} 124.8 ${off+50} 104.2 C ${off+50.4} 124.8 ${off+50.8} 149.0 ${off+51.4} 170.4 C ${off+51.6} 174.4 ${off+52.6} 176.4 ${off+54.8} 176.4 L ${off+67.2} 176.6 C ${off+71.6} 176.6 ${off+73.6} 175.0 ${off+72.2} 173.8 L ${off+67.0} 169.2 C ${off+66.2} 158.8 ${off+64.8} 148.8 ${off+65.6} 140.4 C ${off+67.2} 123.4 ${off+66.4} 107.8 ${off+64.2} 94.4"/>
   `;
 
   const renderZones = (off, list) => allKeys
     .filter(k => list.includes(k))
     .map(k => {
-      let col = baseFill, op = '.65';
-      if (effP.includes(k)) { col = cPri; op = '.96'; }
-      else if (effS.includes(k)) { col = cSec; op = '.88'; }
-      else if (effO.includes(k)) { col = cOth; op = '.68'; }
+      let col = baseFill, op = '.78';
+      if (effP.includes(k)) { col = cPri; op = '.98'; }
+      else if (effS.includes(k)) { col = cSec; op = '.90'; }
+      else if (effO.includes(k)) { col = cOth; op = '.72'; }
       return MUSCLE_ZONES[k]
-        .map(d => `<path d="${d}" transform="translate(${off+50} 0) scale(${sx} 1) translate(${-50} 0)" fill="${col}" fill-opacity="${op}" stroke="${seamStroke}" stroke-width=".9"/>`)
+        .map(d => `<path d="${d}" transform="translate(${off+50} 0) scale(${sx} 1) translate(${-50} 0)" fill="${col}" fill-opacity="${op}" stroke="${crease}" stroke-width=".85"/>`)
         .join('');
     }).join('');
 
-  const muscleDetailLines = off => `
-    <g stroke="${seamStroke}" stroke-opacity=".35" stroke-width=".75" fill="none">
-      <line x1="${off+50}" y1="35" x2="${off+50}" y2="81"/>
-      <line x1="${off+44}" y1="56" x2="${off+56}" y2="56"/>
-      <line x1="${off+44.5}" y1="64.5" x2="${off+55.5}" y2="64.5"/>
-      <line x1="${off+45}" y1="73" x2="${off+55}" y2="73"/>
-      <path d="M ${off+36} 138 L ${off+48} 138 M ${off+52} 138 L ${off+64} 138"/>
+  const shadingLines = off => `
+    <g stroke="${crease}" stroke-opacity=".55" stroke-width=".75" fill="none">
+      <line x1="${off+50}" y1="35" x2="${off+50}" y2="79"/>
+      <path d="M ${off+44} 54.6 L ${off+56} 54.6 M ${off+44.5} 61.8 L ${off+55.5} 61.8 M ${off+45} 69.2 L ${off+55} 69.2"/>
+      <path d="M ${off+37} 108 C ${off+40} 116 ${off+40} 126 ${off+38} 136 M ${off+63} 108 C ${off+60} 116 ${off+60} 126 ${off+62} 136"/>
+      <path d="M ${off+35} 148 C ${off+38} 156 ${off+38} 164 ${off+36} 172 M ${off+65} 148 C ${off+62} 156 ${off+62} 164 ${off+64} 172"/>
+    </g>
+    <g stroke="${highlight}" stroke-width=".6" fill="none">
+      <path d="M ${off+36} 35.5 C ${off+41} 34.5 ${off+46} 35.5 ${off+49} 37.2 M ${off+64} 35.5 C ${off+59} 34.5 ${off+54} 35.5 ${off+51} 37.2"/>
     </g>
   `;
 
-  return `<svg viewBox="0 0 226 182" class="bd" style="stroke-linecap:round;stroke-linejoin:round">
+  return `<svg viewBox="0 0 222 182" class="bd" style="stroke-linecap:round;stroke-linejoin:round">
     <defs>
       <clipPath id="cpf${u}">${figurePath(frontOffset)}</clipPath>
       <clipPath id="cpb${u}">${figurePath(backOffset)}</clipPath>
     </defs>
     <g fill="${baseFill}" stroke="none">${figurePath(frontOffset)}${figurePath(backOffset)}</g>
-    <g clip-path="url(#cpf${u})">${renderZones(frontOffset, front)}${muscleDetailLines(frontOffset)}</g>
-    <g clip-path="url(#cpb${u})">${renderZones(backOffset, back)}${muscleDetailLines(backOffset)}</g>
-    <g fill="none" stroke="${outline}" stroke-width="1.2">${figurePath(frontOffset)}${figurePath(backOffset)}</g>
+    <g clip-path="url(#cpf${u})">${renderZones(frontOffset, front)}${shadingLines(frontOffset)}</g>
+    <g clip-path="url(#cpb${u})">${renderZones(backOffset, back)}${shadingLines(backOffset)}</g>
+    <g fill="none" stroke="${outline}" stroke-width="1.15">${figurePath(frontOffset)}${figurePath(backOffset)}</g>
   </svg>`;
 }
 
@@ -560,7 +565,7 @@ function applyTheme(){
   r.style.setProperty('--cd',t.cd||mix(t.bg,'#ffffff',.08));
   r.style.setProperty('--in',t.in||mix(t.bg,'#ffffff',.14));
   r.style.setProperty('--g',`linear-gradient(135deg,${t.accent},${mix(t.accent,'#000000',.2)})`);
-  r.style.setProperty('--m-pri',c.musclePri||'#f8fafc');
+  r.style.setProperty('--m-pri',c.musclePri||'#ffffff');
   r.style.setProperty('--m-sec',c.muscleSec||'#38bdf8');
   r.style.setProperty('--m-oth',c.muscleOth||'#94a3b8');
 }
@@ -571,14 +576,14 @@ function settings(){
 <div class="c"><h2>Barvy partií na siluetě</h2>
 <div class="g2">
   <label>Hlavní partie<select data-cfg="musclePri">
-    <option value="#f8fafc" ${(c.musclePri||'#f8fafc')==='#f8fafc'?'selected':''}>Čistě bílá</option>
+    <option value="#ffffff" ${(c.musclePri||'#ffffff')==='#ffffff'?'selected':''}>Čistě bílá</option>
     <option value="#38bdf8" ${c.musclePri==='#38bdf8'?'selected':''}>Světle modrá</option>
     <option value="#3b82f6" ${c.musclePri==='#3b82f6'?'selected':''}>Královská modrá</option>
     <option value="#f97316" ${c.musclePri==='#f97316'?'selected':''}>Oranžová</option>
     <option value="#ef4444" ${c.musclePri==='#ef4444'?'selected':''}>Červená</option>
     <option value="#a855f7" ${c.musclePri==='#a855f7'?'selected':''}>Fialová</option>
   </select></label>
-  <label>Vlastní barva (hlavní)<input type="color" data-cfg="musclePri" value="${c.musclePri||'#f8fafc'}"></label>
+  <label>Vlastní barva (hlavní)<input type="color" data-cfg="musclePri" value="${c.musclePri||'#ffffff'}"></label>
   <label>Vedlejší partie<select data-cfg="muscleSec">
     <option value="#38bdf8" ${(c.muscleSec||'#38bdf8')==='#38bdf8'?'selected':''}>Světle modrá</option>
     <option value="#f59e0b" ${c.muscleSec==='#f59e0b'?'selected':''}>Zlatá / jantarová</option>
@@ -595,7 +600,7 @@ function settings(){
   </select></label>
   <label>Vlastní barva (ostatní)<input type="color" data-cfg="muscleOth" value="${c.muscleOth||'#94a3b8'}"></label>
 </div>
-<div class="mf2" style="margin-top:10px">${body(['chest','quads'],['triceps','glutes'],0,['abs','calves'])}</div>
+<div class="mf2" style="margin-top:10px">${body(['chest','shoulders'],['triceps','biceps'],0,['abs','forearms'])}</div>
 </div>
 <div class="c"><h2>Typ postavy</h2>
 <label>Typ postavy<select data-cfg="bodyType">
@@ -645,7 +650,7 @@ function importData(s){
 }
 function view(){
   const A=$('app');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
-  D.cfg=Object.assign({sound:1,voice:0,prep:5,goal:3,theme:'blue',accent:'#3b82f6',bg:'#09090d',musclePri:'#f8fafc',muscleSec:'#38bdf8',muscleOth:'#94a3b8',bodyType:'athletic',bestExercise:'squat',customBody:{scaleX:1,boostP:[],boostS:[],boostO:[]}},D.cfg||{});
+  D.cfg=Object.assign({sound:1,voice:0,prep:5,goal:3,theme:'blue',accent:'#3b82f6',bg:'#09090d',musclePri:'#ffffff',muscleSec:'#38bdf8',muscleOth:'#94a3b8',bodyType:'athletic',bestExercise:'squat',customBody:{scaleX:1,boostP:[],boostS:[],boostO:[]}},D.cfg||{});
   applyTheme();
   if(tab==='w')A.innerHTML=ED?editor():PV!=null?preview():D.a?active():start();
   if(tab==='h')A.innerHTML=prog();
@@ -981,11 +986,11 @@ function staticAngleArt(id, info){
   const pSet=new Set(info?.p||[]);
   const sSet=new Set(info?.s||[]);
   const oSet=new Set(info?.o||[]);
-  const cPri=D.cfg?.musclePri||'#f8fafc';
+  const cPri=D.cfg?.musclePri||'#ffffff';
   const cSec=D.cfg?.muscleSec||'#38bdf8';
   const cOth=D.cfg?.muscleOth||'#94a3b8';
-  const fillZone=k=>pSet.has(k)?cPri:sSet.has(k)?cSec:oSet.has(k)?cOth:'rgba(100,116,139,.45)';
-  const opZone=k=>pSet.has(k)?'.96':sSet.has(k)?'.88':oSet.has(k)?'.68':'.45';
+  const fillZone=k=>pSet.has(k)?cPri:sSet.has(k)?cSec:oSet.has(k)?cOth:'#475569';
+  const opZone=k=>pSet.has(k)?'.98':sSet.has(k)?'.90':oSet.has(k)?'.72':'.55';
 
   let mode='squat', caption='Provedení · dřep / nohy (3/4)';
   if(id==='bench'||primary==='chest'){
@@ -1005,10 +1010,10 @@ function staticAngleArt(id, info){
       <rect x="34" y="84" width="96" height="9" rx="4.5" fill="rgba(203,213,225,.25)" stroke="#cbd5e1" stroke-width="1.2"/>
       <rect x="44" y="93" width="6" height="17" fill="rgba(148,163,184,.35)"/>
       <rect x="116" y="93" width="6" height="17" fill="rgba(148,163,184,.35)"/>
-      <path d="M52 74 C60 66 86 66 106 72 L106 84 L52 84 Z" fill="rgba(156,163,175,.42)" stroke="#e2e8f0" stroke-width="1.3"/>
-      <path d="M68 68 C78 66 88 67 96 70 L94 78 L68 78 Z" fill="${fillZone('chest')}" fill-opacity="${opZone('chest')}" stroke="#0f172a" stroke-width=".9"/>
-      <circle cx="44" cy="75" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
-      <path d="M106 74 L128 84 L124 108 L115 108 L119 88 L104 82 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#0f172a" stroke-width=".9"/>
+      <path d="M52 74 C60 66 86 66 106 72 L106 84 L52 84 Z" fill="#3b4252" stroke="#cbd5e1" stroke-width="1.2"/>
+      <path d="M68 68 C78 66 88 67 96 70 L94 78 L68 78 Z" fill="${fillZone('chest')}" fill-opacity="${opZone('chest')}" stroke="#1e2430" stroke-width=".85"/>
+      <circle cx="44" cy="75" r="8.5" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+      <path d="M106 74 L128 84 L124 108 L115 108 L119 88 L104 82 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#1e2430" stroke-width=".85"/>
       <path d="M84 72 L94 52 L88 46" fill="none" stroke="${fillZone('triceps')}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
       <line x1="56" y1="45" x2="122" y2="45" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
       <rect x="62" y="34" width="7" height="22" rx="2" fill="var(--ac)"/>
@@ -1018,22 +1023,22 @@ function staticAngleArt(id, info){
     scene=`
       <ellipse cx="92" cy="108" rx="68" ry="7" fill="currentColor" opacity=".14"/>
       <line x1="20" y1="108" x2="164" y2="108" stroke="currentColor" stroke-opacity=".25" stroke-width="1.4"/>
-      <circle cx="38" cy="70" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
-      <path d="M46 73 L96 62 L98 74 L48 84 Z" fill="rgba(156,163,175,.45)" stroke="#e2e8f0" stroke-width="1.3"/>
-      <path d="M52 72 L74 67 L75 77 L53 82 Z" fill="${fillZone('chest')}" fill-opacity="${opZone('chest')}" stroke="#0f172a" stroke-width=".9"/>
-      <path d="M75 67 L95 63 L97 73 L76 77 Z" fill="${fillZone('abs')}" fill-opacity="${opZone('abs')}" stroke="#0f172a" stroke-width=".9"/>
+      <circle cx="38" cy="70" r="8.5" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+      <path d="M46 73 L96 62 L98 74 L48 84 Z" fill="#3b4252" stroke="#cbd5e1" stroke-width="1.2"/>
+      <path d="M52 72 L74 67 L75 77 L53 82 Z" fill="${fillZone('chest')}" fill-opacity="${opZone('chest')}" stroke="#1e2430" stroke-width=".85"/>
+      <path d="M75 67 L95 63 L97 73 L76 77 Z" fill="${fillZone('abs')}" fill-opacity="${opZone('abs')}" stroke="#1e2430" stroke-width=".85"/>
       <path d="M52 78 L46 107" stroke="${fillZone('triceps')}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M96 64 L138 107 L129 108 L92 73 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#0f172a" stroke-width=".9"/>
+      <path d="M96 64 L138 107 L129 108 L92 73 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#1e2430" stroke-width=".85"/>
     `;
   }else if(mode==='row'){
     scene=`
       <ellipse cx="92" cy="110" rx="56" ry="7" fill="currentColor" opacity=".14"/>
       <line x1="26" y1="110" x2="158" y2="110" stroke="currentColor" stroke-opacity=".22" stroke-width="1.3"/>
-      <path d="M62 52 C74 46 92 50 104 60 L96 76 C82 70 68 66 58 62 Z" fill="rgba(156,163,175,.46)" stroke="#e2e8f0" stroke-width="1.3"/>
-      <path d="M68 51 C80 48 92 52 100 61 L93 72 C82 67 72 63 64 59 Z" fill="${fillZone('lats')}" fill-opacity="${opZone('lats')}" stroke="#0f172a" stroke-width=".9"/>
-      <circle cx="54" cy="49" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
-      <path d="M96 72 L86 109 L95 109 L105 76 Z" fill="${fillZone('hams')}" fill-opacity="${opZone('hams')}" stroke="#0f172a" stroke-width=".9"/>
-      <path d="M104 74 L118 109 L126 109 L112 75 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#0f172a" stroke-width=".9"/>
+      <path d="M62 52 C74 46 92 50 104 60 L96 76 C82 70 68 66 58 62 Z" fill="#3b4252" stroke="#cbd5e1" stroke-width="1.2"/>
+      <path d="M68 51 C80 48 92 52 100 61 L93 72 C82 67 72 63 64 59 Z" fill="${fillZone('lats')}" fill-opacity="${opZone('lats')}" stroke="#1e2430" stroke-width=".85"/>
+      <circle cx="54" cy="49" r="8.5" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+      <path d="M96 72 L86 109 L95 109 L105 76 Z" fill="${fillZone('hams')}" fill-opacity="${opZone('hams')}" stroke="#1e2430" stroke-width=".85"/>
+      <path d="M104 74 L118 109 L126 109 L112 75 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#1e2430" stroke-width=".85"/>
       <path d="M66 58 L64 82" stroke="${fillZone('biceps')}" stroke-width="6.5" stroke-linecap="round"/>
       <line x1="42" y1="84" x2="88" y2="84" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
       <circle cx="46" cy="84" r="9" fill="none" stroke="var(--ac)" stroke-width="3"/>
@@ -1042,12 +1047,12 @@ function staticAngleArt(id, info){
     scene=`
       <ellipse cx="92" cy="110" rx="46" ry="7" fill="currentColor" opacity=".14"/>
       <line x1="36" y1="110" x2="148" y2="110" stroke="currentColor" stroke-opacity=".22" stroke-width="1.3"/>
-      <path d="M76 48 C86 46 98 46 108 48 L105 76 L79 76 Z" fill="rgba(156,163,175,.45)" stroke="#e2e8f0" stroke-width="1.3"/>
-      <circle cx="92" cy="36" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
+      <path d="M76 48 C86 46 98 46 108 48 L105 76 L79 76 Z" fill="#3b4252" stroke="#cbd5e1" stroke-width="1.2"/>
+      <circle cx="92" cy="36" r="8.5" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
       <path d="M77 50 L68 28" stroke="${fillZone('shoulders')}" stroke-width="7.5" stroke-linecap="round"/>
       <path d="M107 50 L116 28" stroke="${fillZone('shoulders')}" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M80 76 L76 109 L85 109 L89 76 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#0f172a" stroke-width=".9"/>
-      <path d="M95 76 L99 109 L108 109 L104 76 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#0f172a" stroke-width=".9"/>
+      <path d="M80 76 L76 109 L85 109 L89 76 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#1e2430" stroke-width=".85"/>
+      <path d="M95 76 L99 109 L108 109 L104 76 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#1e2430" stroke-width=".85"/>
       <line x1="46" y1="24" x2="138" y2="24" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
       <rect x="52" y="13" width="7" height="22" rx="2" fill="var(--ac)"/>
       <rect x="125" y="13" width="7" height="22" rx="2" fill="var(--ac)"/>
@@ -1056,11 +1061,11 @@ function staticAngleArt(id, info){
     scene=`
       <ellipse cx="92" cy="110" rx="52" ry="7" fill="currentColor" opacity=".14"/>
       <line x1="28" y1="110" x2="156" y2="110" stroke="currentColor" stroke-opacity=".22" stroke-width="1.3"/>
-      <path d="M84 44 C94 42 104 44 112 50 L98 72 L78 68 Z" fill="rgba(156,163,175,.45)" stroke="#e2e8f0" stroke-width="1.3"/>
-      <circle cx="104" cy="34" r="8.5" fill="rgba(156,163,175,.52)" stroke="#e2e8f0" stroke-width="1.3"/>
-      <path d="M78 66 C86 64 96 66 100 74 L84 82 L72 76 Z" fill="${fillZone('glutes')}" fill-opacity="${opZone('glutes')}" stroke="#0f172a" stroke-width=".9"/>
-      <path d="M82 76 L64 88 L72 109 L81 109 L76 91 L92 82 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#0f172a" stroke-width=".9"/>
-      <path d="M94 76 L112 88 L106 109 L115 109 L121 89 L102 74 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#0f172a" stroke-width=".9"/>
+      <path d="M84 44 C94 42 104 44 112 50 L98 72 L78 68 Z" fill="#3b4252" stroke="#cbd5e1" stroke-width="1.2"/>
+      <circle cx="104" cy="34" r="8.5" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+      <path d="M78 66 C86 64 96 66 100 74 L84 82 L72 76 Z" fill="${fillZone('glutes')}" fill-opacity="${opZone('glutes')}" stroke="#1e2430" stroke-width=".85"/>
+      <path d="M82 76 L64 88 L72 109 L81 109 L76 91 L92 82 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#1e2430" stroke-width=".85"/>
+      <path d="M94 76 L112 88 L106 109 L115 109 L121 89 L102 74 Z" fill="${fillZone('quads')}" fill-opacity="${opZone('quads')}" stroke="#1e2430" stroke-width=".85"/>
       <line x1="58" y1="45" x2="128" y2="45" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
       <rect x="62" y="34" width="7" height="22" rx="2" fill="var(--ac)"/>
       <rect x="117" y="34" width="7" height="22" rx="2" fill="var(--ac)"/>
